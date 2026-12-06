@@ -1,7 +1,7 @@
 # IMU — "Money, Policy & World" daily Short (runbook for the scheduled run)
 
 Channel: IndianMarketUncovered (YouTube channel id UCLCYd20R7rNRq4DuvGIA3Sg, via vidIQ). One vertical Short per day, ~75–90 s, natural Hinglish,
-for Indian viewers. Goes public at **6:00 PM IST**.
+for Indian viewers. Goes public at **6:00 PM IST** on YouTube (Short) and Instagram (Reel, @indianmarketuncovered).
 
 ## 0. Setup (fresh workspace)
 ```
@@ -54,8 +54,14 @@ cp SPEC pipeline/specs/ ; git add -A && git commit -m "MPW YYYY-MM-DD: <topic>" 
 Then `vidiq_video_upload(url="https://raw.githubusercontent.com/Bhusshh/imu-videos/main/YYYY-MM-DD/video.mp4")` and
 `vidiq_upload_image(image=".../YYYY-MM-DD/thumbnail.jpg")`.
 
-## 6. YouTube draft
-`vidiq_social_post_draft_create`: destination YOUTUBE, platformAccountId UCLCYd20R7rNRq4DuvGIA3Sg, title (≤100 chars, keyword first, ends
+## 6. One draft for YouTube + Instagram
+`vidiq_social_post_draft_create` with TWO destinations in the same draft (never two drafts), same video uploadId:
+- INSTAGRAM, platformAccountId 39953132717634020 (@indianmarketuncovered) — posted as a Reel. Its own `text` = Instagram caption
+  (≤2,200 chars): hook line, 3–4 short lines of what the reel explains, comment question, "Sources: <names, no long URLs>",
+  the disclaimer, then 10–15 hashtags.
+- YOUTUBE, as below.
+Give both destinations publishAt = today 18:00 Asia/Kolkata (e.g. 2026-12-08T18:00:00+05:30) when it is still before 6 PM.
+YouTube destination: destination YOUTUBE, platformAccountId UCLCYd20R7rNRq4DuvGIA3Sg, title (≤100 chars, keyword first, ends
 "| Money, Policy & World"), description = 2-line summary + bullets + comment question + **Sources (URLs)** + disclaimer below + 12–15 hashtags
 incl. #MoneyPolicyWorld #IndianMarketUncovered #Shorts, tags (10–15), privacyStatus "public", categoryId 27, thumbnailImageId, media uploadId.
 If it is still before 6:00 PM IST, schedule it for 18:00 Asia/Kolkata (publish time on the draft); otherwise publish immediately once approved.
@@ -68,7 +74,7 @@ Disclaimer (always, verbatim):
 
 ## 7. Approval → publish → verify → log
 - Send the user (PushNotification + SendUserMessage) the topic, title, 1-line summary, the thumbnail and video file, and ask for "ok".
-- Only after the user's "ok" in chat: `vidiq_social_post_publish(postId, revision)`. Then `vidiq_social_post_status` until completed (or
-  `scheduled`). Never claim it is live without the status result. Report the YouTube link.
+- Only after the user's "ok" in chat: `vidiq_social_post_publish(postId, revision)`. Then `vidiq_social_post_status` until every destination (YouTube AND Instagram) is completed
+  or scheduled. Never claim it is live without the status result. Report both links.
 - Append to `topics.md` (date | topic | link) and push.
 - If something fails, tell the user exactly what failed; never fake success.
