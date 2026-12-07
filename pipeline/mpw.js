@@ -11,9 +11,9 @@ function rbiBuilding(c,x,y,s,a=1){c.save();c.globalAlpha*=a;c.translate(x,y);c.s
 function seriesTag(c,lt){} // reserved
 SCN.mhook=(c,t,S)=>{const P=S.P,lt=S.lt;newsBG(c,t,'red');const pulse=0.5+0.5*Math.sin(t*8);glow(c,540,1000,700,'239,68,68',0.10+0.08*pulse);
   kicker(c,lt,P.kicker,300,'red');
-  rbiBuilding(c,540,1220,0.9,clamp(lt/0.4));
+  if(P.icon)txt(c,P.icon,540,1180,300,'#fff',{alpha:clamp(lt/0.4),scale:0.9+0.1*eout(lt/0.6)});else rbiBuilding(c,540,1220,0.9,clamp(lt/0.4));
   const k=eio(clamp((lt-0.5)/1.6));const v=P.from+(P.to-P.from)*k;
-  txt(c,v.toFixed(2)+'%',540,560,210,'#fff',{stroke:16,shadow:40,scale:1+0.05*Math.sin(t*10)*(k<1&&k>0?1:0)});
+  txt(c,v.toFixed(P.dec??2)+(P.unit??'%'),540,560,210,'#fff',{stroke:16,shadow:40,scale:1+0.05*Math.sin(t*10)*(k<1&&k>0?1:0)});
   txt(c,P.label,540,700,52,'#cbd5e1',{w:800,alpha:clamp(lt/0.4)});
   if(k>=1){const b=back((lt-2.1)/0.4);c.save();c.translate(540,800);c.rotate(-0.05);c.scale(b,b);c.fillStyle=NC.red;rr(c,-150,-50,300,100,22);c.fill();c.restore();txt(c,P.badge,540,802,66,'#fff',{scale:b,rot:-0.05})}
   if(P.sub){const at=S.A(P.subAt);txt(c,P.sub,540,1420,84,NC.amber,{alpha:clamp((t-at)/0.3),scale:back((t-at)/0.4),stroke:12,maxW:980})}
