@@ -7,7 +7,8 @@ spec_p = pathlib.Path(sys.argv[1]).resolve(); WD = pathlib.Path(sys.argv[2]).res
 sp = importlib.util.spec_from_file_location("s", spec_p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); S = m.SPEC
 def run(c, **kw): subprocess.run(c, check=True, **kw)
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
-for f in ("engine.html", "lib.js", "news.js", "mpw.js", "fonts", "charts"):
+ENG = S.get("engine", "engine.html")
+for f in (ENG, "lib.js", "news.js", "mpw.js", "v2.js", "fonts", "charts"):
     p = WD / f
     if (ROOT / f).exists() and not p.exists(): p.symlink_to(ROOT / f)
 # ---- 1. narration: tempo only (keeps word timings linear) ----
@@ -47,7 +48,7 @@ beats = [dict(roman=b["roman"], start=tmap(s[0]), end=tmap(s[1]), scene=b.get("s
 json.dump({"total": TOTAL, "tempo": tempo, "segs": [[b["start"], b["end"]] for b in beats]}, open(WD / "timeline.json", "w"))
 cm = ROOT / "charts" / "map.json"
 DATA = {"total": TOTAL, "beats": beats, "keywords": S.get("keywords", []), "tag": S.get("tag", ""), "cover": S.get("cover", {}),
-        "chartmap": json.load(open(cm)) if cm.exists() else {}}
+        "chartmap": json.load(open(cm)) if cm.exists() else {}, "chapters": S.get("chapters", [])}
 (WD / "data.js").write_text("window.DATA=" + json.dumps(DATA, ensure_ascii=False) + ";")
 print(f"voice {T0:.1f}s raw -> {TOTAL:.1f}s (tempo {tempo:.3f}), {len(beats)} beats")
 # ---- 3. frames ----
@@ -55,18 +56,18 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     br = p.chromium.launch(args=["--allow-file-access-from-files"]); pg = br.new_page(viewport={"width": 1080, "height": 1920})
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.goto((WD / "engine.html").as_uri()); pg.wait_for_function("window.READY===true", timeout=30000)
+    pg.goto((WD / ENG).as_uri()); pg.wait_for_function("window.READY===true", timeout=30000)
     info = pg.evaluate("getEvents()"); json.dump(info, open(WD / "events.json", "w"))
     print("scenes:", " | ".join(f"{a}@{b}" for a, b, c in info["scenes"]))
     if info["missing"]: print("WARN anchors not found:", info["missing"])
     if errs: print("JS errors", errs); sys.exit(1)
     cov = S.get("cover")
-    if cov: (WD / "thumbnail.jpg").write_bytes(base64.b64decode(pg.evaluate("P=>renderCoverMPW(P)", cov).split(",")[1]))
+    if cov: (WD / "thumbnail.jpg").write_bytes(base64.b64decode(pg.evaluate("P=>" + S.get("coverFn", "renderCoverMPW") + "(P)", cov).split(",")[1]))
     if mode == "stills":
         out = WD / "stills"; out.mkdir(exist_ok=True)
         for i, (_, a, b) in enumerate(info["scenes"]):
             t = a + (b - a) * 0.8; (out / f"s{i:02d}.jpg").write_bytes(base64.b64decode(pg.evaluate("t=>renderFrame(t)", t).split(",")[1]))
-        run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob", "-i", str(out / "s*.jpg"), "-vf", "scale=270:-1,tile=6x2", str(WD / "sheet.jpg")])
+        run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob", "-i", str(out / "s*.jpg"), "-vf", "scale=240:-1,tile=8x2", str(WD / "sheet.jpg")])
         print("sheet", WD / "sheet.jpg"); sys.exit()
     n = int(TOTAL * FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",

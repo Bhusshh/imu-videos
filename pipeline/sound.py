@@ -41,7 +41,15 @@ def hit():
     u = np.arange(int(0.6*SR))/SR; return (np.sin(2*np.pi*np.cumsum(90*np.exp(-u*10) + 40)/SR) * np.exp(-u*6) + 0.3*rng.standard_normal(len(u))*np.exp(-u*25))
 def riser():
     m = int(1.2*SR); u = np.arange(m)/SR; return np.convolve(rng.standard_normal(m), np.ones(8)/8, "same") * (u/1.2)**2 * 0.8
-SFX = {"whoosh": whoosh, "pop": pop, "tick": tick, "hit": hit, "riser": riser, "stamp": hit, "buzz": tick}
+def click():
+    u = np.arange(int(0.04*SR))/SR; return (rng.standard_normal(len(u))*np.exp(-u*160)*0.5 + np.sin(2*np.pi*3200*u)*np.exp(-u*120)*0.5)
+def boom():
+    u = np.arange(int(1.0*SR))/SR; return np.sin(2*np.pi*np.cumsum(70*np.exp(-u*4) + 32)/SR) * np.exp(-u*3.2) * 1.3
+def ding():
+    u = np.arange(int(0.7*SR))/SR; return (np.sin(2*np.pi*1318*u) + 0.5*np.sin(2*np.pi*1976*u)) * np.exp(-u*6) * 0.45
+def swipe():
+    m = int(0.35*SR); u = np.arange(m)/SR; w = np.convolve(rng.standard_normal(m), np.ones(4)/4, "same"); return w * np.sin(np.pi*u/0.35) * 0.6
+SFX = {"click": click, "boom": boom, "ding": ding, "swipe": swipe, "whoosh": whoosh, "pop": pop, "tick": tick, "hit": hit, "riser": riser, "stamp": hit, "buzz": tick}
 for sc in tl["segs"][1:]: pass
 for a, b, c in ev["scenes"][1:]: put(b - 0.25, whoosh(), 0.35)
 for at, kind, g in ev["events"]:

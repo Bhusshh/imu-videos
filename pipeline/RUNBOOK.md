@@ -19,20 +19,30 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
   Never invent or estimate data. If something can't be verified, leave it out.
 - No buy/sell/hold advice, no price targets, no "guaranteed". Educational explanation only. Illustrative calculations are labelled ILLUSTRATIVE.
 
-## 2. Write the spec
-Copy `pipeline/specs/mpw_2026-12-06_rbi_hike.py` → `pipeline/specs/mpw_YYYY-MM-DD_<slug>.py` and rewrite it. Keep the same structure:
-- 9–11 beats. Each beat: `tts` (Devanagari Hinglish for the voice — English finance words in Latin script, numbers written as words,
-  commas for pauses), `roman` (short roman-Hinglish caption), `scene`.
-- Total narration ≈ 1,100–1,300 characters (`python3 pipeline/spec_tts.py SPEC | wc -c`).
-- Flow: hook with the headline number → what happened → why → simple explainer → quick quiz (A/B/C, "Quick question!") →
-  "aap par asar" (illustrative example) → who gains/loses → big picture → takeaway question for comments → end card
-  ("Paisa, policy aur duniya, aasaan bhasha mein. Follow karo, Indian Market Uncovered।").
-- Scenes available (see mpw.js / news.js for params; copy the patterns from the example spec): `mhook` (number counter from→to),
-  `mstep` (step/bar chart over time), `mgauge` (value vs band), `mflow` (3-node flow), `mquiz`, `memi` (before/after cards),
-  `msplit` (two columns), `mtiles` (stat tiles), `mask` (takeaway), plus news.js `nbars`, `nlist`, `nquote`, `nprice`, end card `END`.
-  Scene anchor words (`at`, `subAt`, `revealAt`) must be roman words that appear in that beat's tts transliteration as used in the example.
-- `cover` dict = thumbnail (kicker, 2–3 big lines, sticker, badge). Not misleading.
-- Check stills first: `python3 pipeline/build.py SPEC WORK stills` then Read `WORK/sheet.jpg` and fix overlaps/cut-off text.
+## 2. Write the spec — STYLE v2 (default from 7 Dec 2026)
+Goal: a normal Indian viewer (student, shopkeeper, homemaker, salaried person) understands EVERYTHING and watches to the end.
+Copy `pipeline/specs/mpw_2026-12-07c_us_23hr_v2.py` → `pipeline/specs/mpw_YYYY-MM-DD_<slug>.py` and rewrite it. Keep
+`"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"chapters"` (5–7 short labels) and `"ch"` index on every scene.
+
+Writing rules (most important):
+- Hook in the first 3 seconds: one shocking number or a direct question about the viewer's money
+  ("Aapki EMI badhne wali hai?", "Ab US stocks 23 ghante!"). No intro, no "namaste".
+- Talk like explaining to a friend over chai: short sentences, everyday words, every jargon word explained right away
+  with a desi example (repo rate = "bank ka loan ka rate", spread = "kharidne-bechne ke daam ka farak").
+- At least one STORY beat with the character (`vstory`: "Rahul · Pune", a homemaker, a shopkeeper...) showing how it hits a real
+  person. Label invented people/amounts as EXAMPLE / ILLUSTRATIVE. Never invent facts.
+- One quiz (`vquiz`) around the middle to keep people watching. One clear takeaway + comment question + SAVE KAR LO at the end.
+- ~1,300–1,600 characters of narration; tempo 1.15–1.2 (≈ 90–100 s).
+- Split the narration into 13–16 beats so a NEW scene appears every ~5–7 s, and inside each scene 2–4 elements pop in on
+  spoken anchor words (anchors = lowercase substrings of that beat's `roman`). Something must move every 1–2 seconds.
+
+v2 scenes (see pipeline/v2.js): `vhook` (count-up number or bigText + icon + badge), `vsource` (document card of the official
+source with highlighter — summarise, don't fake quotes), `vclocks` (1–2 clocks, time zones), `vday` (24-hour IST strips + NSE band),
+`vflow` (2–3 nodes cause→effect), `vcards` (2–4 glass cards with icons), `vversus` (two values), `vdonut` (share of a whole),
+`vstory` (animated character with moods + speech bubbles), `vquiz`, `vcta` (question + SAVE KAR LO), `vend`.
+Icons: clock globe phone up down warn bank moon sun bolt users doc check cross chart spread rupee dollar crypto india us bookmark sleep.
+Rich text: wrap words in *stars* to highlight. Colours: teal/mint = good, vred = danger, amber = neutral.
+- Check stills: `python3 pipeline/build.py SPEC WORK stills` then Read `WORK/sheet.jpg` + `WORK/thumbnail.jpg`; fix overlaps/cut text.
 
 ## 3. Voice (ElevenLabs — Creator plan, keep under budget)
 - First `mcp__ElevenLabs__account_get_usage`: if fewer than ~6,000 credits remain this cycle, stop and notify the user instead of generating.
