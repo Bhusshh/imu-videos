@@ -67,7 +67,7 @@ with sync_playwright() as p:
         out = WD / "stills"; out.mkdir(exist_ok=True)
         for i, (_, a, b) in enumerate(info["scenes"]):
             t = a + (b - a) * 0.8; (out / f"s{i:02d}.jpg").write_bytes(base64.b64decode(pg.evaluate("t=>renderFrame(t)", t).split(",")[1]))
-        run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob", "-i", str(out / "s*.jpg"), "-vf", "scale=240:-1,tile=8x2", str(WD / "sheet.jpg")])
+        run(["ffmpeg", "-y", "-loglevel", "error", "-pattern_type", "glob", "-i", str(out / "s*.jpg"), "-vf", "scale=200:-1,tile=%dx2" % ((len(list(out.glob("s*.jpg")))+1)//2), str(WD / "sheet.jpg")])
         print("sheet", WD / "sheet.jpg"); sys.exit()
     n = int(TOTAL * FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS), "-c:v", "mjpeg", "-i", "-",
