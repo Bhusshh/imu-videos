@@ -87,7 +87,7 @@ SPEC = {
                                         {"text": "*घर के बड़ों* को भेजो", "y": 680, "at": "badon", "size": 96, "hi": "amber"},
                                         {"text": "आपके साथ fraud की कोशिश हुई? *Comment*", "y": 880, "at": "comment", "size": 56}],
              "save": {"at": "comment"}, "src": "सिर्फ़ जानकारी · पूरी शर्तें RBI/bank से confirm करें"}},
-  {"tts": "ऐसे ही आसान updates के लिए, follow करो।", "roman": "Aise hi aasaan updates ke liye follow karo.",
-   "scene": {"type": "vend", "noBrand": True, "line": "ऐसे ही *आसान updates* के लिए"}},
+  {"tts": "ऐसे ही आसान updates के लिए, follow करो, Indian Market Uncovered।", "roman": "Aise hi aasaan updates ke liye follow karo, IndianMarketUncovered!",
+   "scene": {"type": "vend"}},
  ],
 }

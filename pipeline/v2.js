@@ -229,7 +229,7 @@ SCN.vend=(c,t,S)=>{bg2(c,t,'teal');const lt=S.lt,k=back(lt/0.5);if(S.P.noBrand){
   S.ev(S.start+0.1,'boom',0.6)};
 
 // overlay: brand bar + chapter rail
-window.OVERLAY=(c,t)=>{if(window.DATA&&DATA.brand===false)return;c.save();c.fillStyle='rgba(7,8,11,.55)';rr(c,30,150,1020,78,39);c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;rr(c,30,150,1020,78,39);c.stroke();
+window.OVERLAY=(c,t)=>{if(window.DATA&&DATA.brand===false){c.save();c.globalAlpha=0.62;c.fillStyle=C('vred');rr(c,56,176,58,34,9);c.fill();txt(c,'IMU',85,194,20,'#fff',{w:800});txt(c,'@indianmarketuncovered',126,194,26,'#fff',{align:'left',w:700,stroke:6,sc:'rgba(0,0,0,.6)'});c.restore();return}c.save();c.fillStyle='rgba(7,8,11,.55)';rr(c,30,150,1020,78,39);c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;rr(c,30,150,1020,78,39);c.stroke();
   c.fillStyle=C('vred');rr(c,44,162,90,54,27);c.fill();txt(c,'IMU',89,190,32,'#fff');txt(c,'IndianMarketUncovered',150,190,32,'#fff',{align:'left',w:700});
   const tag=(window.DATA&&DATA.tag)||'';c.font=font(26,800);const tw=c.measureText(tag).width+44;c.fillStyle='rgba(0,229,255,.14)';rr(c,W-44-tw,166,tw,46,23);c.fill();txt(c,tag,W-44-tw/2,190,26,C('teal'));
   const ch=(window.DATA&&DATA.chapters)||[];if(ch.length){const x0=60,x1=1020,seg=(x1-x0)/ch.length;let ci=0;const s=SC[sceneIdx(t)];ci=(s&&s.P&&s.P.ch!=null)?s.P.ch:0;

@@ -37,7 +37,8 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
 ## 2. Write the spec — STYLE v2 (default from 7 Dec 2026)
 Goal: a normal Indian viewer (student, shopkeeper, homemaker, salaried person) understands EVERYTHING and watches to the end.
 Copy `pipeline/specs/mpw_2026-12-07d_us_23hr_full.py` (the approved reference style) → `pipeline/specs/mpw_YYYY-MM-DD_<slug>.py` and rewrite it. Keep
-`"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"brand": False`. NO kicker labels, NO chapter rail, NO brand bar on screen (user's choice).
+`"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"brand": False`. NO kicker labels, NO chapter rail, NO big brand bar (user's choice) — `brand: False` keeps only a small @indianmarketuncovered WATERMARK (user wants it on every video).
+LAST beat must always be: tts "ऐसे ही आसान updates के लिए, follow करो, Indian Market Uncovered।", roman "Aise hi aasaan updates ke liye follow karo, IndianMarketUncovered!", scene {"type": "vend"} (branded end card with IMU logo + name; never noBrand).
 
 STRUCTURE (v3, like the reference channel):
 - Hook (0–5 s) with a relatable object or a funny Gen-Z/desi line ("Tumhari jeb mein pada ₹100…", "Bank wale bhaiya: kaun si FD?").
