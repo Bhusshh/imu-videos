@@ -20,6 +20,20 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
 - Every number must come from a source opened today (official source first: RBI, PIB, SEBI, NPCI, EPFO, Income Tax, MoSPI; then reputable
   media). Never invent or estimate data. No buy/sell/hold advice, no "best fund/stock", no price targets. Illustrative maths = ILLUSTRATIVE.
 
+## 1b. Viral check (user's rule — do this every day before writing)
+1. Shortlist 3 candidate topics (from 1 above). For each, WebSearch (free) how big/fresh it is in India today (news count, Google
+   News, trending mentions). Drop weak ones.
+2. vidIQ credit budget: call `vidiq_balance` first. vidIQ free plan has only ~150 credits/month (resets ~31st), so:
+   - If balance ≥ 25: run ONE `vidiq_instagram_tiktok_outlier_search` (5 credits) for the best candidate:
+     query = the topic in plain words, audienceQuery = "Culture/Region: India; Global: false; Demographics: Indian 18-35, Hindi/Hinglish
+     speaking, beginners in personal finance and stock market;", resultsPerPlatform 8, sort relevance, descriptionLanguage ["en","hi"].
+   - If balance ≥ 60 AND a result is a strong outlier on the same topic: ALSO `vidiq_watch_shortform_content` (10 credits) on the top one.
+   - If balance < 25: skip vidIQ; judge with WebSearch only and say so in the daily report.
+3. Decide: if similar reels exist and did well → topic is proven: make OUR version with a different flavour (fresher facts, simpler
+   desi example, better hook, a step-by-step "what to do", a different angle). Never copy their script, visuals, characters or branding.
+   If nothing similar exists → fine if the news is strong (be first). If similar reels flopped → pick the next candidate.
+4. Write 3 lines in the daily report: "Viral check: <what exists, views>, our different angle: <...>".
+
 ## 2. Write the spec — STYLE v2 (default from 7 Dec 2026)
 Goal: a normal Indian viewer (student, shopkeeper, homemaker, salaried person) understands EVERYTHING and watches to the end.
 Copy `pipeline/specs/mpw_2026-12-07d_us_23hr_full.py` (the approved reference style) → `pipeline/specs/mpw_YYYY-MM-DD_<slug>.py` and rewrite it. Keep
