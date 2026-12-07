@@ -11,18 +11,32 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
 
 ## 1. Pick today's topic (research with WebSearch, "extended" mode allowed)
 - FIRST read `next_topics.md`: if it has an item, that is today's topic (the user asked for it); remove it from the file when you commit.
-- India-relevant money/policy/world news from the last ~48 h that changes something for ordinary Indians:
-  RBI/SEBI/GST/tax/budget moves, inflation & fuel prices, rupee/dollar, gold price moves, government schemes, US Fed / global events and
-  what they mean for India, trade deals, bank/FD/loan rule changes, UPI/digital payment rules, etc.
-- Read `topics.md`; do NOT repeat a covered topic (a new development on it is fine — say what is new).
-- Every number must come from a source you opened today (official source first: RBI, PIB, SEBI, MoSPI, ministry; then reputable media).
-  Never invent or estimate data. If something can't be verified, leave it out.
-- No buy/sell/hold advice, no price targets, no "guaranteed". Educational explanation only. Illustrative calculations are labelled ILLUSTRATIVE.
+- Topic mix (style reference: @genzfinancer, 217K): alternate between
+  (a) NEWS-WITH-ACTION: a money/policy/world story from the last ~48 h that changes something for ordinary Indians, explained with
+      "what should YOU do" (e.g. RBI rate move → EMI/FD; new notes; gold-loan auctions; PF changes; tax rule; US/global event → India);
+  (b) EVERGREEN MONEY BASICS as a numbered list: "6 types of FD", "credit card ke 6 hidden charges", "18 saal ke ho? ye 6 documents",
+      "SIP vs SWP", "gold kaise kharidein: 4 tareeke", "bank account ke types", "CIBIL score kaise badhaayein", "UPI fraud se bachne ke 5 tareeke".
+  Prefer (a) when there is a strong fresh story, otherwise (b). Never repeat a row of `topics.md`.
+- Every number must come from a source opened today (official source first: RBI, PIB, SEBI, NPCI, EPFO, Income Tax, MoSPI; then reputable
+  media). Never invent or estimate data. No buy/sell/hold advice, no "best fund/stock", no price targets. Illustrative maths = ILLUSTRATIVE.
 
 ## 2. Write the spec — STYLE v2 (default from 7 Dec 2026)
 Goal: a normal Indian viewer (student, shopkeeper, homemaker, salaried person) understands EVERYTHING and watches to the end.
 Copy `pipeline/specs/mpw_2026-12-07d_us_23hr_full.py` (the approved reference style) → `pipeline/specs/mpw_YYYY-MM-DD_<slug>.py` and rewrite it. Keep
 `"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"brand": False`. NO kicker labels, NO chapter rail, NO brand bar on screen (user's choice).
+
+STRUCTURE (v3, like the reference channel):
+- Hook (0–5 s) with a relatable object or a funny Gen-Z/desi line ("Tumhari jeb mein pada ₹100…", "Bank wale bhaiya: kaun si FD?").
+  Use `vprop` (big illustrated object: note, gold, card, coins, piggy, shield, lock, gift, idcard, seesaw, bank, phone…).
+- Then a NUMBERED LIST of 4–6 points. Each point starts with `vsection` (#n + title + icon, ~2 s), followed by 1–2 explainer scenes
+  that carry `"head": "#n <short title>"` (a header bar at the top, like the reference). Explain each point with a desi example.
+- End: a balanced takeaway + comment question + SAVE (`vcta`) and `vend` (noBrand).
+- Length 2–3 min (2,000–2,800 chars). Day series: read `day.txt` (N). Thumbnail `cover` gets `"day": "DAY N"`; first spoken line of the
+  END card may say nothing about it; increment day.txt by 1 in the same commit that publishes.
+- Thumbnail (`renderCoverV2`): 2 lines of huge text (one word highlighted, often a question), a row of 3–4 icon tiles (`icons`),
+  one big prop (`prop`), the mascot Rahul (`mascot`: happy/shocked/thinking/excited), and the DAY badge. Keep the background dark.
+- Instagram caption format: hook line with emoji → one line "DAY N 🎯 topic" → numbered emoji list of the points → "Save karo" → sources
+  → disclaimer → 8–10 hashtags.
 
 Writing rules (most important):
 - ZERO jargon. Never use words like spread, liquidity, limit order, LRS, TCS, repo, CPI without explaining them in everyday words FIRST;
