@@ -153,7 +153,7 @@ SCN.vversus=(c,t,S)=>{const P=S.P,acc=P.col||'teal';bg2(c,t,acc);c.save();push(c
   if(P.foot){const at=S.A(P.foot.at);if(t>=at){rtxt(c,P.foot.text,540,1420,46,{alpha:clamp((t-at)/0.3),hi:'amber'});S.ev(at,'pop',0.5)}}c.restore()};
 
 // STORY: animated character with moods, speech bubbles, name tag
-SCN.vstory=(c,t,S)=>{const P=S.P,acc=P.col||'amber';bg2(c,t,acc);c.save();push(c,S,0.04);kick2(c,S,P.kicker||'STORY',acc);
+SCN.vstory=(c,t,S)=>{const P=S.P,acc=P.col||'amber';bg2(c,t,acc);c.save();push(c,S,0.04);kick2(c,S,P.kicker,acc);
   const seq=(P.moods||[[0,'neutral']]).map(([a,m])=>[typeof a==='number'?S.start+a:S.A(a),m]);seq[0][0]=Math.min(seq[0][0],S.start);
   c.save();c.translate(0,120);const ent=eout(S.lt/0.5);c.globalAlpha=ent;rahul(c,t,moodAt(t,seq));c.restore();
   const cur=seq.filter(s=>t>=s[0]).pop();if(cur&&cur[1]==='sad'&&P.sleepy)glyph(c,'sleep',700,800,1,'teal',t);
@@ -181,22 +181,30 @@ SCN.vdonut=(c,t,S)=>{const P=S.P,acc=P.col||'vred';bg2(c,t,acc);c.save();push(c,
   if(P.rest)txt(c,P.rest,x,y+R+120,38,V.mute,{alpha:clamp((t-S.start-0.4)/0.4),w:700,maxW:900});
   if(P.foot){const at=S.A(P.foot.at);if(t>=at){chip(c,540,1440,P.foot.text,P.foot.col||'amber',{s:back((t-at)/0.4),size:38});S.ev(at,'pop',0.6)}}c.restore()};
 
+// GRID: 2-column tiles (e.g. app names + charges)
+SCN.vgrid=(c,t,S)=>{const P=S.P,acc=P.col||'teal';bg2(c,t,acc);c.save();push(c,S);kick2(c,S,P.kicker,acc);title2(c,S,P.title,440,74,acc);
+  P.items.forEach((it,i)=>{const st=S.A(it.at);if(t<st)return;const k=back((t-st)/0.4),x=i%2?780:300,y=(P.top||620)+Math.floor(i/2)*230,col=it.col||acc;c.save();c.translate(x,y);c.scale(k,k);
+    glass(c,-225,-95,450,190,{col,glowA:0.06});c.restore();txt(c,it.text,x,y-(it.sub?26:0),54,'#fff',{scale:k,w:800,maxW:410});if(it.sub)txt(c,it.sub,x,y+40,30,C(col),{scale:k,w:700,maxW:410});S.ev(st,'click',0.8)});
+  if(P.foot){const at=S.A(P.foot.at);if(t>=at){chip(c,540,P.footY||1340,P.foot.text,P.foot.col||'amber',{s:back((t-at)/0.4),size:34});S.ev(at,'pop',0.6)}}
+  if(P.src)txt(c,P.src,540,1450,26,V.mute,{w:600,maxW:960,alpha:clamp(S.lt/0.6)});c.restore()};
+
 // CTA: question + SAVE KAR LO button tap + follow
-SCN.vcta=(c,t,S)=>{const P=S.P;bg2(c,t,'teal');c.save();push(c,S,0.03);kick2(c,S,P.kicker||'AAPKI BAARI','teal');
+SCN.vcta=(c,t,S)=>{const P=S.P;bg2(c,t,'teal');c.save();push(c,S,0.03);kick2(c,S,P.kicker,'teal');
   (P.lines||[]).forEach(L=>{const at=S.A(L.at);if(t<at)return;rtxt(c,L.text,540,L.y,L.size||96,{scale:back((t-at)/0.4),alpha:clamp((t-at)/0.2),hi:L.hi||'teal'});S.ev(at,'pop',0.6)});
   if(P.save){const at=S.A(P.save.at);if(t>=at){const p=t-at,tap=p>0.7&&p<0.9?0.9:1,k=back(p/0.4)*tap;c.save();c.translate(540,1250);c.scale(k,k);glass(c,-260,-70,520,140,{col:'amber',fill:C('amber'),r:70,glowA:0.25});c.restore();
     glyph(c,'bookmark',335,1250,0.5*k,'#07080B',t);txt(c,'SAVE KAR LO',565,1252,52,'#07080B',{scale:k,w:800});
     const hx=lerp(820,600,eout((p-0.2)/0.5)),hy=lerp(1420,1290,eout((p-0.2)/0.5));c.fillStyle='#fff';c.beginPath();c.arc(hx,hy,22-(tap<1?6:0),0,7);c.fill();if(p>0.7)shock(c,600,1290,t,at+0.7,'amber',20,120);S.ev(at,'pop',0.7);S.ev(at+0.7,'click',1)}}
-  c.restore()};
+  if(P.src)txt(c,P.src,540,1450,26,V.mute,{w:600,maxW:960});c.restore()};
 
 // END card
-SCN.vend=(c,t,S)=>{bg2(c,t,'teal');const lt=S.lt,k=back(lt/0.5);c.save();c.translate(540,760);c.scale(k,k);glass(c,-120,-120,240,240,{col:'vred',fill:C('vred'),r:56,glowA:0.3});c.restore();txt(c,'IMU',540,764,92,'#fff',{scale:k,w:800});
+SCN.vend=(c,t,S)=>{bg2(c,t,'teal');const lt=S.lt,k=back(lt/0.5);if(S.P.noBrand){rtxt(c,S.P.line||'Aise hi *aasaan updates* ke liye',540,760,64,{scale:k,hi:'teal'});
+  const p=lt-0.3;chip(c,540,960,'+ FOLLOW','teal',{s:back(p/0.4)*(1+0.05*Math.sin(t*8)),size:70,dark:false});chip(c,540,1130,'SAVE · SHARE','amber',{s:back((p-0.3)/0.4),size:50,dark:false});S.ev(S.start+0.1,'boom',0.6);return}c.save();c.translate(540,760);c.scale(k,k);glass(c,-120,-120,240,240,{col:'vred',fill:C('vred'),r:56,glowA:0.3});c.restore();txt(c,'IMU',540,764,92,'#fff',{scale:k,w:800});
   txt(c,'IndianMarketUncovered',540,960,64,'#fff',{alpha:clamp((lt-0.3)/0.3),w:800});rtxt(c,'Paisa · Policy · Duniya — *aasaan bhasha mein*',540,1040,40,{alpha:clamp((lt-0.5)/0.3),stroke:0,hi:'amber'});
   const p=lt-0.8;if(p>0){chip(c,390,1200,'+ FOLLOW','teal',{s:back(p/0.4)*(1+0.04*Math.sin(t*8)),size:46,dark:false});chip(c,700,1200,'SAVE','amber',{s:back((p-0.2)/0.4),size:46,dark:false})}
   S.ev(S.start+0.1,'boom',0.6)};
 
 // overlay: brand bar + chapter rail
-window.OVERLAY=(c,t)=>{c.save();c.fillStyle='rgba(7,8,11,.55)';rr(c,30,150,1020,78,39);c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;rr(c,30,150,1020,78,39);c.stroke();
+window.OVERLAY=(c,t)=>{if(window.DATA&&DATA.brand===false)return;c.save();c.fillStyle='rgba(7,8,11,.55)';rr(c,30,150,1020,78,39);c.fill();c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=2;rr(c,30,150,1020,78,39);c.stroke();
   c.fillStyle=C('vred');rr(c,44,162,90,54,27);c.fill();txt(c,'IMU',89,190,32,'#fff');txt(c,'IndianMarketUncovered',150,190,32,'#fff',{align:'left',w:700});
   const tag=(window.DATA&&DATA.tag)||'';c.font=font(26,800);const tw=c.measureText(tag).width+44;c.fillStyle='rgba(0,229,255,.14)';rr(c,W-44-tw,166,tw,46,23);c.fill();txt(c,tag,W-44-tw/2,190,26,C('teal'));
   const ch=(window.DATA&&DATA.chapters)||[];if(ch.length){const x0=60,x1=1020,seg=(x1-x0)/ch.length;let ci=0;const s=SC[sceneIdx(t)];ci=(s&&s.P&&s.P.ch!=null)?s.P.ch:0;

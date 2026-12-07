@@ -21,18 +21,20 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
 
 ## 2. Write the spec — STYLE v2 (default from 7 Dec 2026)
 Goal: a normal Indian viewer (student, shopkeeper, homemaker, salaried person) understands EVERYTHING and watches to the end.
-Copy `pipeline/specs/mpw_2026-12-07c_us_23hr_v2.py` → `pipeline/specs/mpw_YYYY-MM-DD_<slug>.py` and rewrite it. Keep
-`"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"chapters"` (5–7 short labels) and `"ch"` index on every scene.
+Copy `pipeline/specs/mpw_2026-12-07d_us_23hr_full.py` (the approved reference style) → `pipeline/specs/mpw_YYYY-MM-DD_<slug>.py` and rewrite it. Keep
+`"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"brand": False`. NO kicker labels, NO chapter rail, NO brand bar on screen (user's choice).
 
 Writing rules (most important):
+- ZERO jargon. Never use words like spread, liquidity, limit order, LRS, TCS, repo, CPI without explaining them in everyday words FIRST;
+  better to just say the simple version ("raat mein kharidne-bechne waale kam"). Pack in practical info: what to do, which apps, timings, money rules, tax.
 - Hook in the first 3 seconds: one shocking number or a direct question about the viewer's money
   ("Aapki EMI badhne wali hai?", "Ab US stocks 23 ghante!"). No intro, no "namaste".
 - Talk like explaining to a friend over chai: short sentences, everyday words, every jargon word explained right away
   with a desi example (repo rate = "bank ka loan ka rate", spread = "kharidne-bechne ke daam ka farak").
 - At least one STORY beat with the character (`vstory`: "Rahul · Pune", a homemaker, a shopkeeper...) showing how it hits a real
   person. Label invented people/amounts as EXAMPLE / ILLUSTRATIVE. Never invent facts.
-- One quiz (`vquiz`) around the middle to keep people watching. One clear takeaway + comment question + SAVE KAR LO at the end.
-- ~1,300–1,600 characters of narration; tempo 1.15–1.2 (≈ 90–100 s).
+- NO quiz (user's choice). Instead: a real-life story/example (`vstory`) and an everyday analogy (sabzi-mandi, EMI at home, etc.). One clear takeaway + comment question + SAVE KAR LO at the end.
+- ~1,800–2,400 characters of narration (more information is preferred); tempo 1.2 (≈ 2–2.5 min).
 - Split the narration into 13–16 beats so a NEW scene appears every ~5–7 s, and inside each scene 2–4 elements pop in on
   spoken anchor words (anchors = lowercase substrings of that beat's `roman`). Something must move every 1–2 seconds.
 
