@@ -10,6 +10,7 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
 ```
 
 ## 1. Pick today's topic (research with WebSearch, "extended" mode allowed)
+- FIRST read `next_topics.md`: if it has an item, that is today's topic (the user asked for it); remove it from the file when you commit.
 - India-relevant money/policy/world news from the last ~48 h that changes something for ordinary Indians:
   RBI/SEBI/GST/tax/budget moves, inflation & fuel prices, rupee/dollar, gold price moves, government schemes, US Fed / global events and
   what they mean for India, trade deals, bank/FD/loan rule changes, UPI/digital payment rules, etc.
