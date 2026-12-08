@@ -1,17 +1,22 @@
 # Topic queue — requested by the user. The daily run uses the FIRST item below (instead of picking its own),
 # then deletes that item from this file in the same commit. If empty, pick a topic as usual.
 
-- **New CAS (Consolidated Account Statement) — bank deposits will now show with shares & mutual funds (user request, 8 Dec).**
-  RBI Governor's statement 7 Oct 2026: SEBI-regulated depositories (NSDL/CDSL) will be facilitated to include bank-deposit account info
-  in CAS via NBFC Account Aggregators (with customer consent); timeline by 31 Dec 2026. CAS today = PAN-based consolidated statement of
-  demat holdings + mutual funds (email by default; monthly when there are transactions, half-yearly otherwise — verify).
-  Myths to bust: CAS is NOT replacing bank statements; not every bank account appears automatically; shares are not moving to banks.
-  Explain simply: what CAS is, how to get it (NSDL/CDSL/CAMS sites — verify), what changes, Account Aggregator + consent in simple words,
-  benefits (one view of net worth, family example), privacy/consent cautions, what the viewer should do (update email/PAN, check CAS).
-  Sources to open & verify: RBI Governor's statement 7 Oct 2026 (rbi.org.in), Outlook Money 8 Oct 2026, NiftyTrader, The420.in,
-  Zenith Financial; SEBI CAS circulars. Never state details that are still unclear (e.g. exact format/start date) as fact.
-  USER NOTE (8 Dec): "search well, story articulate well". So: open the RBI statement itself + at least 4 reputable sources and any
-  NSDL/CDSL/SEBI notes; check for updates published after 7 Oct (launch date, how consent works, which banks/AAs). Build the reel around
-  ONE clear story: e.g. "Sharma ji ka parivaar: paisa 5 jagah bikhra — 2 bank, FD, demat, mutual fund — har mahine 5 statement;
-  ab ek CAS mein sab" (label as example), with a before/after visual, then 4–6 crisp points, myth vs truth, and a "what you should do
-  today" checklist. Smooth story flow from hook → problem → what changes → how it works → myths → action.
+- **NSE/BSE CLOSING AUCTION SESSION (CAS) — new market closing rules from 7 Dec 2026 (user request, 8 Dec).**
+  (NOT the "Consolidated Account Statement" — the user means the Closing Auction Session: trading/orders after 3:30 PM.)
+  Facts found 8 Dec (verify each again from SEBI circular 15 Oct 2026 + NSE circular + 3–4 broker/news explainers):
+  - CAS first started 3 Aug 2026 (SEBI circular 16 Jan 2026) for F&O-eligible stocks: 20-min auction 3:15–3:35 PM, replacing the old
+    VWAP-based closing price.
+  - Revised from Mon 7 Dec 2026 (SEBI circular 15 Oct 2026): continuous trading for ALL stocks till 3:30 PM; 10-min auction 3:30–3:40 PM
+    for F&O stocks; order entry closes at a RANDOM moment between 3:38–3:40 PM (so nobody can game the last second); within the window
+    a 1-min transition, market+limit orders ~3:31–3:36, then limit-only — verify exact steps; 3:40–3:45 matching & confirmation;
+    post-closing session ~3:50–4:00 PM at the closing price (verify); F&O trades till 3:45 PM; expiring index contracts stop 3:30 PM;
+    expiry settlement now on 3:00–3:30 PM VWAP, not the auction price (verify).
+  - Today 8 Dec = first expiry under the revised rules (BusinessToday).
+  Sources: Zerodha support "closing-auction-session", Groww blog, Axis Direct, BusinessToday 8 Dec 2026, TradeSmart, tick2trade,
+  Rupeezy, NSE/SEBI circulars (open the official ones).
+  USER NOTE: "search well, story articulate well". Zero jargon (explain auction = "boli lagana, jaise mandi mein ek daam tay hota hai";
+  closing price = "din ka final daam"; VWAP = "average daam" etc.). Build ONE clear story, e.g. "Pehle 3:29 pe koi bada order daal ke
+  closing price hila deta tha → ab 10 min ki boli, random time pe band" (label example). Then 5–6 crisp points: new timetable in a
+  big clock/timeline visual, who it affects (F&O stocks; normal delivery investors), what changes for you (how to place an order in
+  CAS — check your app), why SEBI did it (fair closing price, manipulation harder, global practice), myths vs truth, what to do.
+  No trading advice/strategies.
