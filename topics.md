@@ -5,3 +5,4 @@
 | 2026-12-07 | Govt 4-step plan vs food inflation 8.94% (CPI 6.09%, supply-side steps) | moved: YT https://www.youtube.com/watch?v=L5PcbQ9Cy4c + IG go public 2026-12-08 18:00 IST |
 | 2026-12-07 (extra) | US stocks 23-hour (23/5) trading — why & impact on India | YT https://www.youtube.com/watch?v=lvSlyAxBcbg · IG https://www.instagram.com/reel/DgpbbFjhPUP/ |
 | 2026-12-07 (full-info v2) | US 23-hour trading: timings IST, apps, limit order, risks, LRS/TCS, tax | YT https://www.youtube.com/watch?v=5YUaaZ4S0GA · IG https://www.instagram.com/reel/DgpychpBlnw/ |
+| 2026-12-08 (DAY 1) | RBI digital-fraud compensation from 1 Jan 2027 (85%, max ₹25k, 5 days, once in life) | YT https://www.youtube.com/watch?v=LdtDExWaW0g · IG scheduled 8:30 PM |
