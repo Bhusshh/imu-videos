@@ -1,0 +1,20 @@
+Share market 3:30 baje band nahi hota ab! 7 December 2026 se NSE/BSE par 10 minute ka Closing Auction Session (boli) din ka final daam tay karta hai. Aasaan Hinglish mein 5 baatein.
+
+• Naya time table: 3:30 PM tak normal trading; 3:30–3:40 PM boli (jin shares mein F&O hai); 3:40–3:45 sauda milana; 3:50–4:00 PM final daam par sauda
+• Boli kaise: jis ek daam par sabse zyada sauda ho sake, wahi closing price; ±3% ki seema
+• Order: 3:31–3:36 market + limit order; 3:36 ke baad sirf limit; stop loss nahi; band hone ka time random 3:38–3:40
+• Aapko kyun farak: SEBI ke mutabik closing price mutual fund NAV, index aur F&O settlement mein use hota hai
+• F&O: trading 3:45 PM tak; expiry wala index contract 3:30 PM band; expiry settlement 3:00–3:30 PM ka average daam (VWAP)
+
+Comment karo: boli wala tareeka aapko kaisa laga?
+
+Sources:
+SEBI circular (16 Jan 2026): https://www.sebi.gov.in/sebi_data/attachdocs/jan-2026/1768576287344.pdf
+Upstox (7 Dec 2026): https://upstox.com/news/market-news/trading/nse-revises-closing-auction-market-timings-from-december-7-key-changes-traders-need-to-know/article-204585/
+Moneylife (16 Oct 2026): https://www.moneylife.in/article/sebi-introduces-10minute-closing-auction-session-revises-expiry-settlement-rules-for-stock-index-derivatives/81965.html
+News On AIR: https://newsonair.gov.in/sebi-revises-timings-and-operational-framework-of-closing-auction-session/
+Kotak Neo: https://www.kotakneo.com/news/regulations/nse-new-closing-auction-and-f-and-o-trading-rules-from-7-december/
+
+Disclaimer: This content is for general educational and informational purposes only. It does not constitute investment advice, research recommendations or an offer to buy or sell securities. The creator does not claim SEBI registration. Viewers should conduct independent research and consult appropriately registered professionals before making financial decisions.
+
+#MoneyPolicyWorld #IndianMarketUncovered #Shorts #StockMarket #NSE #SEBI #ClosingAuction #ShareMarket #StockMarketIndia #MutualFunds #Investing #Hinglish #PersonalFinance
