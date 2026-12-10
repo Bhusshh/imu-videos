@@ -40,6 +40,23 @@ Copy `pipeline/specs/mpw_2026-12-07d_us_23hr_full.py` (the approved reference st
 `"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"brand": False`. NO kicker labels, NO chapter rail, NO big brand bar (user's choice) — `brand: False` keeps only a small @indianmarketuncovered WATERMARK (user wants it on every video).
 LAST beat must always be: tts "ऐसे ही आसान updates के लिए, follow करो, Indian Market Uncovered।", roman "Aise hi aasaan updates ke liye follow karo, IndianMarketUncovered!", scene {"type": "vend"} (branded end card with IMU logo + name; never noBrand).
 
+STYLE v4 — ILLUSTRATED STORY (user wants "professional, like @genzfinancer"; template: pipeline/specs/mpw_2026-12-10_fed_v4.py)
+- 6–8 AI ILLUSTRATIONS per reel (one visual metaphor per point) generated with ElevenLabs `creative_generate_image`,
+  model `recraft-v4.1-flash`, generations_count 1 (~48 credits each). Prompt pattern: "Flat vector illustration with soft 3D shading on a
+  plain dark navy background (#0B1118). <one clear concrete metaphor>. Vivid cyan, coral red and gold accents, centered subject.
+  No text, no letters." Never real people's faces/photos, logos or brand marks. Get URLs with creative_get_flow_run_status (one call
+  for all session_ids; if the output is saved to a file, read it with python) and download the `preview_content.webp` URL (signed
+  links work only as given), convert to JPG into WORK/img/, list them in SPEC "images". Check them in a contact sheet; a wrong-message
+  image (e.g. scale tipping the wrong way) → describe it differently in tags or regenerate once.
+- Scenes: `vimg` (illustration card + 2–4 tags popping on anchors + optional stamp/value), `vchecks` (vote/score dots), plus vsection
+  "#n" cards between points, `vversus`, `vstory` (Rahul example), `vcta`, `vend`. Something new every 1.5–2.5 s.
+- Thumbnail: `bgImg` = a dramatic illustration generated for it ("portrait composition, empty space at top"), 2–3 lines of big text,
+  badge (DAY N / BREAKING).
+- SCRIPT VOICE: talk like a smart friend, short punchy lines, "Point number one/two..." transitions, ONE funny desi metaphor
+  (e.g. "jaise mahine ke aakhir mein mummy pocket money kam kar deti hain"), concrete relatable items (petrol, phone, fees, EMI),
+  one worked ₹ example, a shareable CTA ("ye reel us dost ko bhejo jo ..."). 1:30–2:00 max (≈1,500–1,800 chars at tempo 1.2).
+  Avoid stiff words (मुताबिक, दशमलव where avoidable, अतः...). NEVER copy another creator's lines, metaphors or CTA wording.
+
 STRUCTURE (v3, like the reference channel):
 - Hook (0–5 s) with a relatable object or a funny Gen-Z/desi line ("Tumhari jeb mein pada ₹100…", "Bank wale bhaiya: kaun si FD?").
   Use `vprop` (big illustrated object: note, gold, card, coins, piggy, shield, lock, gift, idcard, seesaw, bank, phone…).

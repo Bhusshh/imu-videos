@@ -48,7 +48,7 @@ beats = [dict(roman=b["roman"], start=tmap(s[0]), end=tmap(s[1]), scene=b.get("s
 json.dump({"total": TOTAL, "tempo": tempo, "segs": [[b["start"], b["end"]] for b in beats]}, open(WD / "timeline.json", "w"))
 cm = ROOT / "charts" / "map.json"
 DATA = {"total": TOTAL, "beats": beats, "keywords": S.get("keywords", []), "tag": S.get("tag", ""), "cover": S.get("cover", {}),
-        "chartmap": json.load(open(cm)) if cm.exists() else {}, "chapters": S.get("chapters", []), "brand": S.get("brand", True)}
+        "chartmap": json.load(open(cm)) if cm.exists() else {}, "chapters": S.get("chapters", []), "brand": S.get("brand", True), "images": S.get("images", [])}
 (WD / "data.js").write_text("window.DATA=" + json.dumps(DATA, ensure_ascii=False) + ";")
 print(f"voice {T0:.1f}s raw -> {TOTAL:.1f}s (tempo {tempo:.3f}), {len(beats)} beats")
 # ---- 3. frames ----
@@ -57,6 +57,7 @@ with sync_playwright() as p:
     br = p.chromium.launch(args=["--allow-file-access-from-files"]); pg = br.new_page(viewport={"width": 1080, "height": 1920})
     errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.goto((WD / ENG).as_uri()); pg.wait_for_function("window.READY===true", timeout=30000)
+    pg.evaluate("window.loadImgs&&loadImgs()"); pg.wait_for_function("window.IMGS_READY!==false", timeout=30000)
     info = pg.evaluate("getEvents()"); json.dump(info, open(WD / "events.json", "w"))
     print("scenes:", " | ".join(f"{a}@{b}" for a, b, c in info["scenes"]))
     if info["missing"]: print("WARN anchors not found:", info["missing"])
