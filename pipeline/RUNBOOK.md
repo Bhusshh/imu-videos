@@ -10,7 +10,7 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
 ```
 
 ## 1. Pick today's topic (research with WebSearch, "extended" mode allowed)
-- FIRST read `next_topics.md`: if it has an item, that is today's topic (the user asked for it); remove it from the file when you commit.
+- FIRST read `topic_calendar.md`: a line dated today (IST) is today's topic (remove that line when you commit). Otherwise read `next_topics.md`: if it has an item, that is today's topic (the user asked for it); remove it from the file when you commit.
 - Topic mix (style reference: @genzfinancer, 217K): alternate between
   (a) NEWS-WITH-ACTION: a money/policy/world story from the last ~48 h that changes something for ordinary Indians, explained with
       "what should YOU do" (e.g. RBI rate move → EMI/FD; new notes; gold-loan auctions; PF changes; tax rule; US/global event → India);
