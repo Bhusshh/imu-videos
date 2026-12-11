@@ -7,3 +7,4 @@
 | 2026-12-07 (full-info v2) | US 23-hour trading: timings IST, apps, limit order, risks, LRS/TCS, tax | YT https://www.youtube.com/watch?v=5YUaaZ4S0GA · IG https://www.instagram.com/reel/DgpychpBlnw/ |
 | 2026-12-08 (DAY 1) | RBI digital-fraud compensation from 1 Jan 2027 (85%, max ₹25k, 5 days, once in life) | YT https://www.youtube.com/watch?v=LdtDExWaW0g · IG scheduled 8:30 PM |
 - 2026-12-10 | Fed hike 4.25% — India impact (v4 illustrated) | YT Li7reBvqTFE | IG DgwVyoxoGxc
+- 2026-12-11 (DAY 3) | SEBI advisory on IPO GMP | YT fksOvYldNvs | IG Dg0VcqGuJ-T (posted 11:35 PM, approval missed)
