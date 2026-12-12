@@ -78,7 +78,7 @@ Copy `pipeline/specs/mpw_2026-12-07d_us_23hr_full.py` (the approved reference st
 `"engine": "engine2.html"`, `"coverFn": "renderCoverV2"`, `"brand": False`. NO kicker labels, NO chapter rail, NO big brand bar (user's choice) — `brand: False` keeps only a small @indianmarketuncovered WATERMARK (user wants it on every video).
 LAST beat must always be: tts "ऐसे ही आसान updates के लिए, follow करो, Indian Market Uncovered।", roman "Aise hi aasaan updates ke liye follow karo, IndianMarketUncovered!", scene {"type": "vend"} (branded end card with IMU logo + name; never noBrand).
 
-STYLE v4 — ILLUSTRATED STORY (user wants "professional, like @genzfinancer"; template: pipeline/specs/mpw_2026-12-10_fed_v4.py)
+STYLE v4 — ILLUSTRATED STORY [AI-IMAGE PART RETIRED 12 Dec 2026: do NOT generate AI pictures; use section 0b real photos. Script-voice rules below still apply] (user wants "professional, like @genzfinancer"; template: pipeline/specs/mpw_2026-12-10_fed_v4.py)
 - 6–8 AI ILLUSTRATIONS per reel (one visual metaphor per point) generated with ElevenLabs `creative_generate_image`,
   model `recraft-v4.1-flash`, generations_count 1 (~48 credits each). Prompt pattern: "Flat vector illustration with soft 3D shading on a
   plain dark navy background (#0B1118). <one clear concrete metaphor>. Vivid cyan, coral red and gold accents, centered subject.
