@@ -24,7 +24,9 @@ are OFF-brand: skip them. Prefer a data-driven "paradox" hook (e.g. "Dollar mazb
 - NO AI-generated pictures any more. Use REAL photos with free licences only:
   * Wikimedia Commons: find via the API https://commons.wikimedia.org/w/api.php (action=query&generator=search&gsrnamespace=6 ...
     &prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1400), send a User-Agent header, go slowly (HTTP 429 = wait 15 s).
-    Download the thumburl (upload.wikimedia.org). Keep only CC0 / Public domain / CC BY / CC BY-SA files and put a credit line in the
+    Download the ORIGINAL file from upload.wikimedia.org (thumbnails come from thumb.wikimedia.org, which may be blocked):
+    url = https://upload.wikimedia.org/wikipedia/commons/{md5(name)[0]}/{md5(name)[:2]}/{quoted name with _} . Wikimedia rate-limits hard
+    (HTTP 429): max ~5 images, 20 s apart, retry once after 60 s; resize to 1600 px with PIL. Keep only CC0 / Public domain / CC BY / CC BY-SA files and put a credit line in the
     YouTube description + IG caption: "Photos: <title> by <author>, <licence>, via Wikimedia Commons".
   * Useful real photos: SEBI Bhavan, BSE building (CC BY 2.0, Niyantha Shekhar), NSE Mumbai (CC BY-SA 3.0, Jnpet),
     RBI Mumbai (CC BY-SA 4.0, Pinakpani), US Federal Reserve Eccles Building, banknote/coin photos, gold bars, oil tankers.
