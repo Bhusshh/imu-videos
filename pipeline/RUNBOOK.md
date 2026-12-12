@@ -16,6 +16,37 @@ framed as "what this means for Indian markets / your investments" (sectors that 
 possibilities only, no buy/sell/hold calls, no stock tips. Pure consumer/banking-service topics (e.g. bank complaints, fraud refunds)
 are OFF-brand: skip them. Prefer a data-driven "paradox" hook (e.g. "Dollar mazboot, phir bhi rupaya majboot kyun?").
 
+
+## 0b. STYLE v5 (user, 12 Dec 2026) — REAL IMAGES + market terminal. Template: pipeline/specs/sample_v5_fii_dii.py, scenes in pipeline/v5.js
+- Look: navy grid + ticker bar (SPEC "ticker": real, dated values), gold headlines, red/green stat cards, source line on every data scene.
+  Scenes: tphoto (real photo card + stats/stamp), tbars (monthly bars from real data), tline (daily closes line chart + logo option),
+  tlogo (company logo card + optional photo + stats), vend. Optional SPEC field per beat: "step": "3/8", "section": "STOCK MARKET".
+- NO AI-generated pictures any more. Use REAL photos with free licences only:
+  * Wikimedia Commons: find via the API https://commons.wikimedia.org/w/api.php (action=query&generator=search&gsrnamespace=6 ...
+    &prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1400), send a User-Agent header, go slowly (HTTP 429 = wait 15 s).
+    Download the thumburl (upload.wikimedia.org). Keep only CC0 / Public domain / CC BY / CC BY-SA files and put a credit line in the
+    YouTube description + IG caption: "Photos: <title> by <author>, <licence>, via Wikimedia Commons".
+  * Useful real photos: SEBI Bhavan, BSE building (CC BY 2.0, Niyantha Shekhar), NSE Mumbai (CC BY-SA 3.0, Jnpet),
+    RBI Mumbai (CC BY-SA 4.0, Pinakpani), US Federal Reserve Eccles Building, banknote/coin photos, gold bars, oil tankers.
+  * Pexels/Unsplash photos only if a direct image URL is reachable; credit the photographer.
+  * NEVER: random Google/news-site photos, photos of real people (show a name card instead), fake news screenshots.
+- Company LOGOS (user wants them): allowed ONLY to identify a company that is itself the factual news item (results, big move,
+  deal) — from Wikimedia Commons logo files. Never in a "stocks to buy/watch" framing, never as a recommendation; add the line
+  "Logos sirf pehchaan ke liye · koi recommendation nahi". If no logo file is found, use the company name in a white card.
+- Official documents: you may show short highlighted lines from the real SEBI/RBI/NSE circular or press release (rendered as a
+  document card with the exact quoted line + date + "Source: SEBI PR No. ..."), never a whole page.
+- If images can't be downloaded (network refused), say so in the approval message and fall back to charts/text cards — not AI images.
+
+## 0c. SUNDAY = WEEKLY UPDATE (user, 12 Dec 2026; reference style: @FinFactsWithManoj weekly update, not copied)
+- Every Sunday (IST) skip the normal topic: make "WEEKLY UPDATE · <Mon date>–<Fri date>" covering the last trading week, 1:45–2:15.
+- Hook card: "WEEKLY UPDATE / <dates>" + "N BIG UPDATES · 2 MIN". Then 7–10 items, ~10–12 s each, each beat with "step": "k/N" and
+  "section": STOCK MARKET / BUSINESS / ECONOMY & POLICY. Indian-market first:
+  1 Nifty & Sensex week (tline with the 5 daily closes + weekly % change), 2 Bank Nifty / sector winners-losers,
+  3 FII vs DII week (tbars or stat cards), 4 rupee USD/INR week, 5 gold/silver/crude, 6–7 1–2 big company news (tlogo with logo),
+  8 RBI/SEBI/policy item, 9 global item that matters for India (Fed, US markets) — all numbers from sources opened that day,
+  each item with its source line. End: "Agle hafte kya dekhna hai" (2–3 scheduled events, no predictions) + follow CTA + vend.
+- Title like "Weekly Update: Market, Business, Economy (<dates>)". Same 6 PM slot and approval flow.
+
 ## 1. Pick today's topic (research with WebSearch, "extended" mode allowed)
 - FIRST read `topic_calendar.md`: a line dated today (IST) is today's topic (remove that line when you commit). Otherwise read `next_topics.md`: if it has an item, that is today's topic (the user asked for it); remove it from the file when you commit.
 - Topic mix (style reference: @genzfinancer, 217K): alternate between

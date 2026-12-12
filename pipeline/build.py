@@ -8,7 +8,7 @@ sp = importlib.util.spec_from_file_location("s", spec_p); m = importlib.util.mod
 def run(c, **kw): subprocess.run(c, check=True, **kw)
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
 ENG = S.get("engine", "engine.html")
-for f in (ENG, "lib.js", "news.js", "mpw.js", "v2.js", "fonts", "charts"):
+for f in (ENG, "lib.js", "news.js", "mpw.js", "v2.js", "v5.js", "fonts", "charts"):
     p = WD / f
     if (ROOT / f).exists() and not p.exists(): p.symlink_to(ROOT / f)
 # ---- 1. narration: tempo only (keeps word timings linear) ----
@@ -48,7 +48,7 @@ beats = [dict(roman=b["roman"], start=tmap(s[0]), end=tmap(s[1]), scene=b.get("s
 json.dump({"total": TOTAL, "tempo": tempo, "segs": [[b["start"], b["end"]] for b in beats]}, open(WD / "timeline.json", "w"))
 cm = ROOT / "charts" / "map.json"
 DATA = {"total": TOTAL, "beats": beats, "keywords": S.get("keywords", []), "tag": S.get("tag", ""), "cover": S.get("cover", {}),
-        "chartmap": json.load(open(cm)) if cm.exists() else {}, "chapters": S.get("chapters", []), "brand": S.get("brand", True), "images": S.get("images", [])}
+        "chartmap": json.load(open(cm)) if cm.exists() else {}, "chapters": S.get("chapters", []), "brand": S.get("brand", True), "images": S.get("images", []), "ticker": S.get("ticker", [])}
 (WD / "data.js").write_text("window.DATA=" + json.dumps(DATA, ensure_ascii=False) + ";")
 print(f"voice {T0:.1f}s raw -> {TOTAL:.1f}s (tempo {tempo:.3f}), {len(beats)} beats")
 # ---- 3. frames ----
