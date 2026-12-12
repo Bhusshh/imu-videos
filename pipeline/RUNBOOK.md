@@ -9,6 +9,13 @@ git clone https://github.com/Bhusshh/imu-videos.git /home/claude/imu-videos   # 
 cd /home/claude/imu-videos && bash pipeline/setup.sh
 ```
 
+## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
+Every reel must be about the INDIAN MARKET / investing: Nifty/Sensex, sectors, rupee, FII/DII flows, gold, IPOs, SIPs/mutual funds,
+bonds, crude-to-India, RBI/SEBI decisions AS THEY AFFECT investors. A policy or global story is allowed ONLY if the whole reel is
+framed as "what this means for Indian markets / your investments" (sectors that may move, rupee, FII flows, SIP, gold) — facts and
+possibilities only, no buy/sell/hold calls, no stock tips. Pure consumer/banking-service topics (e.g. bank complaints, fraud refunds)
+are OFF-brand: skip them. Prefer a data-driven "paradox" hook (e.g. "Dollar mazboot, phir bhi rupaya majboot kyun?").
+
 ## 1. Pick today's topic (research with WebSearch, "extended" mode allowed)
 - FIRST read `topic_calendar.md`: a line dated today (IST) is today's topic (remove that line when you commit). Otherwise read `next_topics.md`: if it has an item, that is today's topic (the user asked for it); remove it from the file when you commit.
 - Topic mix (style reference: @genzfinancer, 217K): alternate between
