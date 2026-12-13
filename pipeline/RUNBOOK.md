@@ -9,6 +9,17 @@ git clone https://github.com/Bhusshh/imu-videos.git /home/claude/imu-videos   # 
 cd /home/claude/imu-videos && bash pipeline/setup.sh
 ```
 
+## 00. QUALITY GATE — MUST PASS BEFORE THE APPROVAL MESSAGE (user, 13 Dec 2026: "make sure this will not happen again")
+Do not send the reel for approval until EVERY box is true. Put this checklist, ticked, at the top of the approval message.
+[ ] REAL photos only (Wikimedia Commons / Pexels / Unsplash, credited) — at least 4 different photos; ZERO AI-generated pictures, no cartoons/mascot.
+[ ] Every index/stock price move shown as a REAL TRADING CHART: tcandle with real daily OHLC (open/high/low/close) from a named source.
+[ ] Every company that is the news (IPO, results, big move) shows its LOGO (white card via tlogo/tphoto "logo"), from Wikimedia Commons logo files;
+    if truly no logo file exists, say so in the approval message.
+[ ] English words: "interest rate", day/month names in English (Monday, Thursday, Friday…), no formal Hindi.
+[ ] Source line on every data scene; ticker values dated; watermark + "follow karo, Indian Market Uncovered" + vend at the end.
+[ ] Stills sheet viewed: no overlapping text, photos framed (use "fy" to move the crop), charts readable.
+If a box cannot be met (e.g. image site blocked), STOP and tell the user exactly which box failed and why — never quietly ship a weaker reel.
+
 ## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
 Every reel must be about the INDIAN MARKET / investing: Nifty/Sensex, sectors, rupee, FII/DII flows, gold, IPOs, SIPs/mutual funds,
 bonds, crude-to-India, RBI/SEBI decisions AS THEY AFFECT investors. A policy or global story is allowed ONLY if the whole reel is
