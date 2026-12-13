@@ -20,6 +20,8 @@ are OFF-brand: skip them. Prefer a data-driven "paradox" hook (e.g. "Dollar mazb
 ## 0b. STYLE v5 (user, 12 Dec 2026) — REAL IMAGES + market terminal. Template: pipeline/specs/sample_v5_fii_dii.py, scenes in pipeline/v5.js
 - Look: navy grid + ticker bar (SPEC "ticker": real, dated values), gold headlines, red/green stat cards, source line on every data scene.
   Scenes: tphoto (real photo card + stats/stamp), tbars (monthly bars from real data), tline (daily closes line chart + logo option),
+  tcandle (REAL TRADING CHART: candlesticks from real daily OHLC — open/high/low/close for each day from NSE/BSE closing reports;
+  user wants real trading charts, so for any index/stock price move USE tcandle, not tline; never screenshot TradingView/broker apps),
   tlogo (company logo card + optional photo + stats), vend. Optional SPEC field per beat: "step": "3/8", "section": "STOCK MARKET".
 - NO AI-generated pictures any more. Use REAL photos with free licences only:
   * Wikimedia Commons: find via the API https://commons.wikimedia.org/w/api.php (action=query&generator=search&gsrnamespace=6 ...

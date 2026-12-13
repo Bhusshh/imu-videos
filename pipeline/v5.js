@@ -82,3 +82,19 @@ SCN.tsect=(c,t,S)=>{const P=S.P,lt=S.lt;tbg(c,t);stepPill(c,S);c.save();push(c,S
   c.save();c.translate(540,760);c.scale(k,k);c.fillStyle=T5.card;rr(c,-200,-200,400,400,48);c.fill();c.strokeStyle=T5.gold;c.lineWidth=6;rr(c,-200,-200,400,400,48);c.stroke();
   c.restore();hl(c,'#'+P.n,540,760,230,{col:T5.gold,hi:T5.gold,a:clamp(lt/0.2)});hl(c,P.title,540,1080,P.tsize||76,{a:eout((lt-0.15)/0.4)});
   if(P.sub)txt(c,P.sub,540,1170,36,T5.mute,{w:700,alpha:eout((lt-0.3)/0.4)});S.ev(S.start+0.05,'whoosh',0.6);c.restore()};
+
+// CANDLESTICK CHART from REAL OHLC data (trading-terminal look): P.candles=[{l:'Mon',o:..,h:..,l2:..,c:..}], P.label, P.dec, P.at, P.change
+SCN.tcandle=(c,t,S)=>{const P=S.P,lt=S.lt;tbg(c,t);stepPill(c,S);c.save();push(c,S,0.02);hl(c,P.title,540,400,P.tsize||64,{a:eout(lt/0.35)});
+  const C=P.candles,n=C.length,X0=150,X1=940,Y0=560,Y1=1060,lo=Math.min(...C.map(k=>k.l2)),hi=Math.max(...C.map(k=>k.h)),pad=(hi-lo)*0.12||1;
+  const py=v=>Y1-(Y1-Y0)*(v-(lo-pad))/((hi+pad)-(lo-pad)),bw=(X1-X0)/n,st=S.A(P.at);
+  c.fillStyle=T5.card;rr(c,70,480,940,700,26);c.fill();c.strokeStyle='rgba(120,160,255,.18)';c.lineWidth=2;rr(c,70,480,940,700,26);c.stroke();
+  // price grid + right-axis labels
+  c.font=font(22,700);for(let g=0;g<=4;g++){const v=(lo-pad)+((hi+pad)-(lo-pad))*g/4,y=py(v);c.strokeStyle='rgba(255,255,255,.07)';c.beginPath();c.moveTo(X0-40,y);c.lineTo(X1+10,y);c.stroke();
+    c.fillStyle=T5.mute;c.textAlign='right';c.textBaseline='middle';c.fillText(Math.round(v).toLocaleString('en-IN'),X1+75,y)}
+  C.forEach((k,i)=>{const p=eout((t-st-i*0.28)/0.45);if(p<=0)return;const cx=X0+bw*(i+0.5),up=k.c>=k.o,col=up?T5.green:T5.red,w=bw*0.5;
+    const mid=py((k.o+k.c)/2);c.save();c.globalAlpha=p;c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.moveTo(cx,lerp(mid,py(k.h),p));c.lineTo(cx,lerp(mid,py(k.l2),p));c.stroke();
+    const yt=lerp(mid,py(Math.max(k.o,k.c)),p),yb=lerp(mid,py(Math.min(k.o,k.c)),p);c.fillStyle=col;c.fillRect(cx-w/2,yt,w,Math.max(3,yb-yt));c.restore();
+    txt(c,k.l,cx,1120,24,T5.mute,{w:800,alpha:p});if(p>0.05&&p<0.2)S.ev(st+i*0.28,'tick',0.3)});
+  const last=C[n-1];if(t>=st+n*0.28){const y=py(last.c);c.setLineDash([10,8]);c.strokeStyle=T5.gold;c.lineWidth=2;c.beginPath();c.moveTo(X0-40,y);c.lineTo(X1+10,y);c.stroke();c.setLineDash([])}
+  if(t>=st){const q=eout((t-st)/1.2);statCard(c,540,1320,760,P.label||'',(P.pre||'')+cnt(lerp(C[0].o,last.c,q),P.dec||0)+(P.unit||''),last.c>=C[0].o?T5.green:T5.red,back((t-st)/0.45),{sub:P.change||''})}
+  c.restore();srcLine(c,S,P.src)};
