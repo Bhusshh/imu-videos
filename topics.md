@@ -10,3 +10,4 @@
 - 2026-12-11 (DAY 3) | SEBI advisory on IPO GMP | YT fksOvYldNvs | IG Dg0VcqGuJ-T (posted 11:35 PM, approval missed)
 - 2026-12-12 (DAY 4) | Bank complaint: RBI draft + Ombudsman | rebuilt v5 real photos, posted ~6:20 PM: YT tfYVuQiSbIw | IG Dg2UgNCOkBT (old YT 9BHyPwrJ4A0 kept private)
 - 2026-12-13 (SUNDAY WEEKLY #1) | Weekly update 7–11 Dec 2026 | posted ~12:20 PM | postId 5040b65b
+- 2026-12-14 (DAY 5) | OYO IPO 5 baatein | YT bvjk3D0AlWc (public 6 PM) | IG scheduled 6 PM | postId b0ea58f3
