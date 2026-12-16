@@ -4,7 +4,7 @@ function tbg(c,t){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,T5.bg
   c.strokeStyle=T5.grid;c.lineWidth=1;const off=(t*12)%60;for(let x=-60+off;x<W;x+=60){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=off;y<H;y+=60){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
   glow(c,540,820,760,'60,110,220',0.16);ticker(c,t)}
 function ticker(c,t){const L=(window.DATA&&DATA.ticker)||[];if(!L.length)return;const y=250;c.save();c.fillStyle='rgba(3,8,18,.92)';c.fillRect(0,y-30,W,60);c.fillStyle=T5.gold;c.fillRect(0,y+29,W,2);
-  c.font=font(28,800);const parts=L.map(s=>'  '+s.t+'  '+s.v+'  ');const ws=parts.map(p=>c.measureText(p).width+60),tot=ws.reduce((a,b)=>a+b,0);let x=-((t*90)%tot);
+  c.font=font(28,800);const parts=L.map(s=>'  '+s.t+'  '+s.v+'  ');const ws=L.map(s=>c.measureText(s.t).width+c.measureText((s.up?'▲ ':'▼ ')+s.v).width+110),tot=ws.reduce((a,b)=>a+b,0);let x=-((t*90)%tot);
   for(let r=0;r<3;r++)L.forEach((s,i)=>{c.fillStyle=T5.mute;c.textAlign='left';c.textBaseline='middle';c.fillText(s.t,x+20,y);const w1=c.measureText(s.t).width;c.fillStyle=s.up?T5.green:T5.red;c.fillText((s.up?'▲ ':'▼ ')+s.v,x+34+w1,y);x+=ws[i]});c.restore()}
 function hl(c,s,x,y,sz,{col=T5.txt,hi=T5.gold,a=1,align='center',maxW=960}={}){if(a<=0.01)return;const parts=String(s).split('*');c.save();c.globalAlpha*=a;c.font=font(sz,900);c.textBaseline='middle';
   let tw=parts.reduce((w,p)=>w+c.measureText(p).width,0);const sc=tw>maxW?maxW/tw:1;c.translate(x,y);c.scale(sc,sc);let cx=align==='center'?-tw/2:0;
