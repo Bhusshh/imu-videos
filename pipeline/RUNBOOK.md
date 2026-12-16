@@ -21,6 +21,9 @@ Do not send the reel for approval until EVERY box is true. Put this checklist, t
 If a box cannot be met (e.g. image site blocked), STOP and tell the user exactly which box failed and why — never quietly ship a weaker reel.
 
 ## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
+**User, 16 Dec 2026 (repeated): EVERY reel must focus on the Indian STOCK MARKET and be for INVESTORS.** Topic test before writing: would an Indian stock/MF investor
+feel it changes something about their investments or the market? If not, pick another topic. Prefer market-moving news (Nifty/Sensex moves,
+FII/DII, sectors, IPOs, results, SEBI rules for traders/investors) over general personal finance; evergreen items must be investing basics.
 Every reel must be about the INDIAN MARKET / investing: Nifty/Sensex, sectors, rupee, FII/DII flows, gold, IPOs, SIPs/mutual funds,
 bonds, crude-to-India, RBI/SEBI decisions AS THEY AFFECT investors. A policy or global story is allowed ONLY if the whole reel is
 framed as "what this means for Indian markets / your investments" (sectors that may move, rupee, FII flows, SIP, gold) — facts and
@@ -173,6 +176,7 @@ Then `vidiq_video_upload(url="https://raw.githubusercontent.com/Bhusshh/imu-vide
   (≤2,200 chars): hook line, 3–4 short lines of what the reel explains, comment question, "Sources: <names, no long URLs>",
   the disclaimer, then 10–15 hashtags.
 - YOUTUBE, as below.
+VERIFY before approval AND right before publishing (vidiq_social_post_draft_get): the YouTube destination's scheduledFor must still be 18:00 IST — on 16 Dec it was silently dropped twice and YouTube went live early. If it is null, set it again with draft_update and re-check.
 Give both destinations publishAt = today 18:00 Asia/Kolkata (e.g. 2026-12-08T18:00:00+05:30) when it is still before 6 PM.
 YouTube destination: destination YOUTUBE, platformAccountId UCLCYd20R7rNRq4DuvGIA3Sg, title (≤100 chars, keyword first, ends
 "| Money, Policy & World"), description = 2-line summary + bullets + comment question + **Sources (URLs)** + disclaimer below + 12–15 hashtags

@@ -12,3 +12,4 @@
 - 2026-12-13 (SUNDAY WEEKLY #1) | Weekly update 7–11 Dec 2026 | posted ~12:20 PM | postId 5040b65b
 - 2026-12-14 (DAY 5) | OYO IPO 5 baatein | YT bvjk3D0AlWc (public 6 PM) | IG scheduled 6 PM | postId b0ea58f3
 - 2026-12-15 (DAY 6) | November CPI 6.17% | YT P2CDIU2lh7g (public 6 PM) | IG scheduled 6 PM | postId a0398cfa
+- 2026-12-16 (DAY 7) | Mutual fund ke 5 naye rules (SEBI 2026: direct default, fee caps, 50% overlap, debit freeze, transmission) | YT 5sSvmWRxCcY (uploaded ~5:16 PM; vidIQ showed no 6 PM schedule) | IG scheduled 6 PM | postId d682731f
