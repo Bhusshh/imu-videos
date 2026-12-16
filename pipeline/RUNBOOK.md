@@ -21,6 +21,13 @@ Do not send the reel for approval until EVERY box is true. Put this checklist, t
 If a box cannot be met (e.g. image site blocked), STOP and tell the user exactly which box failed and why — never quietly ship a weaker reel.
 
 ## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
+TOPIC PRIORITY (user, 16 Dec 2026: "ensure our reel is for Indian stock market and the investors"):
+ 1st choice every weekday = a STOCK MARKET story from the last 1–2 trading days: Nifty/Sensex/Bank Nifty move and why, sector winners/losers,
+     stocks/companies in the news (results, orders, deals, big moves — with logo + candlestick chart), IPOs/listings, FII/DII flows,
+     SEBI/NSE/BSE rule changes for traders & investors, F&O/market-timing changes, global events AS THEY MOVE INDIAN STOCKS.
+ 2nd choice (max ONCE a week) = investor education tied to the market (SIP/MF rules, how to read results, IPO basics).
+ Macro data (CPI, GDP, RBI) only when framed as "Nifty/sectors/your investments par asar". NO pure consumer/banking-service topics.
+ Hook should mention the market or investors (Nifty, Sensex, share, stock, IPO, FII, SIP investors).
 **User, 16 Dec 2026 (repeated): EVERY reel must focus on the Indian STOCK MARKET and be for INVESTORS.** Topic test before writing: would an Indian stock/MF investor
 feel it changes something about their investments or the market? If not, pick another topic. Prefer market-moving news (Nifty/Sensex moves,
 FII/DII, sectors, IPOs, results, SEBI rules for traders/investors) over general personal finance; evergreen items must be investing basics.
