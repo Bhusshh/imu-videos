@@ -1,3 +1,5 @@
+## 000. PUBLISHING (user rule) — the 3:11 PM run must NEVER call vidiq_social_post_publish. It only creates the ONE draft (both destinations, publishAt 18:00 IST) and stops. Approval + publishing happen in the user's main chat after his "ok" (a 5:10 PM check there sends him the reel).
+
 # IMU — "Money, Policy & World" daily Short (runbook for the scheduled run)
 
 Channel: IndianMarketUncovered (YouTube channel id UCLCYd20R7rNRq4DuvGIA3Sg, via vidIQ). One vertical Short per day, ~75–90 s, natural Hinglish,
