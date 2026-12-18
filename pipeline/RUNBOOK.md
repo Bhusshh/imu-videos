@@ -60,6 +60,8 @@ are OFF-brand: skip them. Prefer a data-driven "paradox" hook (e.g. "Dollar mazb
 - Company LOGOS (user wants them): allowed ONLY to identify a company that is itself the factual news item (results, big move,
   deal) — from Wikimedia Commons logo files. Never in a "stocks to buy/watch" framing, never as a recommendation; add the line
   "Logos sirf pehchaan ke liye · koi recommendation nahi". If no logo file is found, use the company name in a white card.
+    LOGO CHECK: the Wikimedia file must be the SAME company (e.g. OYO = Oravel Stays/OYO Rooms, NOT 'Oyo Hotel & Casino' Las Vegas). If unsure, use the name card.
+    GMP: do not show GMP numbers (SEBI advisory 23 Nov 2026 says don't rely on GMP).
 - Official documents: you may show short highlighted lines from the real SEBI/RBI/NSE circular or press release (rendered as a
   document card with the exact quoted line + date + "Source: SEBI PR No. ..."), never a whole page.
 - If images can't be downloaded (network refused), say so in the approval message and fall back to charts/text cards — not AI images.
