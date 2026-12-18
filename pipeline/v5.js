@@ -69,7 +69,7 @@ SCN.tline=(c,t,S)=>{const P=S.P,lt=S.lt;tbg(c,t);stepPill(c,S);c.save();push(c,S
   c.restore();srcLine(c,S,P.src)};
 // LOGO NEWS CARD: P.logo (image name), P.img optional real photo, P.title, P.stats like tphoto
 SCN.tlogo=(c,t,S)=>{const P=S.P,lt=S.lt;tbg(c,t);stepPill(c,S);c.save();push(c,S,0.02);hl(c,P.title,540,400,P.tsize||64,{a:eout(lt/0.35)});
-  if(P.img)photo(c,P.img,540,780,960,520,lt,Math.max(3,S.dur),{a:eout((lt-0.1)/0.5)});
+  if(P.img)photo(c,P.img,540,780,960,520,lt,Math.max(3,S.dur),{a:eout((lt-0.1)/0.5),fy:P.fy===undefined?0.5:P.fy});
   if(P.logo&&IMG[P.logo]&&IMG[P.logo].naturalWidth){const im=IMG[P.logo],k=back((lt-0.25)/0.5),bw=300,bh=170,s=Math.min((bw-40)/im.naturalWidth,(bh-40)/im.naturalHeight);
     c.save();c.translate(540,P.img?560:760);c.scale(k,k);c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.fillStyle='#fff';rr(c,-bw/2,-bh/2,bw,bh,24);c.fill();c.shadowBlur=0;
     c.drawImage(im,-im.naturalWidth*s/2,-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s);c.restore()}
@@ -90,11 +90,13 @@ SCN.tcandle=(c,t,S)=>{const P=S.P,lt=S.lt;tbg(c,t);stepPill(c,S);c.save();push(c
   c.fillStyle=T5.card;rr(c,70,480,940,700,26);c.fill();c.strokeStyle='rgba(120,160,255,.18)';c.lineWidth=2;rr(c,70,480,940,700,26);c.stroke();
   // price grid + right-axis labels
   c.font=font(22,700);for(let g=0;g<=4;g++){const v=(lo-pad)+((hi+pad)-(lo-pad))*g/4,y=py(v);c.strokeStyle='rgba(255,255,255,.07)';c.beginPath();c.moveTo(X0-40,y);c.lineTo(X1+10,y);c.stroke();
-    c.fillStyle=T5.mute;c.textAlign='right';c.textBaseline='middle';c.fillText(Math.round(v).toLocaleString('en-IN'),X1+75,y)}
-  C.forEach((k,i)=>{const p=eout((t-st-i*0.28)/0.45);if(p<=0)return;const cx=X0+bw*(i+0.5),up=k.c>=k.o,col=up?T5.green:T5.red,w=bw*0.5;
+    c.fillStyle=T5.mute;c.textAlign='right';c.textBaseline='middle';c.fillText((P.axisDec?v.toFixed(P.axisDec):Math.round(v).toLocaleString('en-IN'))+(P.axisUnit||''),X1+75,y)}
+  if(P.ref){const y=py(P.ref.v),ra=clamp((lt-0.3)/0.4);c.save();c.globalAlpha=ra;c.setLineDash([14,10]);c.strokeStyle='#8FB4FF';c.lineWidth=3;c.beginPath();c.moveTo(X0-40,y);c.lineTo(X1-20,y);c.stroke();c.restore();txt(c,P.ref.text,X0-36,y+24,24,'#8FB4FF',{align:'left',w:800,alpha:ra})}
+  C.forEach((k,i)=>{const p=eout((t-st-i*0.28)/0.45);if(p<=0)return;const cx=X0+bw*(i+0.5),up=k.c>=k.o,col=up?T5.green:T5.red,w=Math.min(bw*0.5,P.wmax||1e9);
     const mid=py((k.o+k.c)/2);c.save();c.globalAlpha=p;c.strokeStyle=col;c.lineWidth=4;c.beginPath();c.moveTo(cx,lerp(mid,py(k.h),p));c.lineTo(cx,lerp(mid,py(k.l2),p));c.stroke();
     const yt=lerp(mid,py(Math.max(k.o,k.c)),p),yb=lerp(mid,py(Math.min(k.o,k.c)),p);c.fillStyle=col;c.fillRect(cx-w/2,yt,w,Math.max(3,yb-yt));c.restore();
     txt(c,k.l,cx,1120,24,T5.mute,{w:800,alpha:p});if(p>0.05&&p<0.2)S.ev(st+i*0.28,'tick',0.3)});
-  const last=C[n-1];if(t>=st+n*0.28){const y=py(last.c);c.setLineDash([10,8]);c.strokeStyle=T5.gold;c.lineWidth=2;c.beginPath();c.moveTo(X0-40,y);c.lineTo(X1+10,y);c.stroke();c.setLineDash([])}
-  if(t>=st){const q=eout((t-st)/1.2);statCard(c,540,1320,760,P.label||'',(P.pre||'')+cnt(lerp(C[0].o,last.c,q),P.dec||0)+(P.unit||''),last.c>=C[0].o?T5.green:T5.red,back((t-st)/0.45),{sub:P.change||''})}
+  const last=C[n-1];if(!P.stats&&t>=st+n*0.28){const y=py(last.c);c.setLineDash([10,8]);c.strokeStyle=T5.gold;c.lineWidth=2;c.beginPath();c.moveTo(X0-40,y);c.lineTo(X1+10,y);c.stroke();c.setLineDash([])}
+  (P.stats||[]).forEach((q,i)=>{const at=S.A(q.at);if(t<at)return;statCard(c,q.x||(i?795:285),q.y||1320,q.w||470,q.label,q.text,q.col==='red'?T5.red:q.col==='green'?T5.green:T5.gold,back((t-at)/0.45),{sub:q.sub});S.ev(at,'pop',0.8)});
+  if(!P.stats&&t>=st){const q=eout((t-st)/1.2);statCard(c,540,1320,760,P.label||'',(P.pre||'')+cnt(lerp(C[0].o,last.c,q),P.dec||0)+(P.unit||''),last.c>=C[0].o?T5.green:T5.red,back((t-st)/0.45),{sub:P.change||''})}
   c.restore();srcLine(c,S,P.src)};
