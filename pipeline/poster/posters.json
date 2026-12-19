@@ -1,0 +1,149 @@
+[
+{
+"id": "01_2026-12-06_rbi_repo",
+"date": "06 DEC 2026",
+"photo": "rbi.jpg",
+"py": "30%",
+"credit": "Pexels",
+"tag": "RBI POLICY",
+"title": "RBI ne *repo rate* 6% kiya",
+"sub": "EMI, FD aur market par<br>kya asar hoga?"
+},
+{
+"id": "02_2026-12-07_food_inflation",
+"date": "07 DEC 2026",
+"photo": "veg2.jpg",
+"credit": "Pexels",
+"tag": "ECONOMY",
+"title": "Food inflation *8.94%*",
+"sub": "Sarkar ka 4-step plan —<br>market ke liye kya matlab"
+},
+{
+"id": "03_2026-12-07_us_23hr",
+"date": "07 DEC 2026",
+"photo": "ts.jpg",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"title": "US market ab *23 hours* open",
+"sub": "Kyun hua aur Indian<br>investors par kya asar?"
+},
+{
+"id": "04_2026-12-07_us_23hr_full",
+"date": "07 DEC 2026",
+"photo": "ts2.jpg",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"title": "US shares *India time* mein kab?",
+"sub": "Timings, apps, tax —<br>poori jaankari"
+},
+{
+"id": "05_2026-12-08_fraud_compensation",
+"date": "08 DEC 2026",
+"photo": "sip.jpg",
+"py": "35%",
+"credit": "Pexels",
+"tag": "INVESTOR EDUCATION",
+"title": "Online fraud? *₹25,000* tak wapas",
+"sub": "RBI ka naya rule,<br>1 January 2027 se"
+},
+{
+"id": "06_2026-12-09_closing_auction",
+"date": "09 DEC 2026",
+"photo": "city.jpg",
+"credit": "Pexels",
+"tag": "STOCK MARKET NEWS",
+"title": "3:30 ke baad *10 minute* ki boli",
+"sub": "NSE ka Closing Auction<br>Session — simple bhasha mein"
+},
+{
+"id": "07_2026-12-10_fed_hike",
+"date": "10 DEC 2026",
+"photo": "fed.jpg",
+"credit": "Wikimedia Commons",
+"tag": "GLOBAL MARKETS",
+"title": "US Fed ne *interest rate* badhaya",
+"sub": "4.25% — Indian market<br>par kya asar?"
+},
+{
+"id": "08_2026-12-11_ipo_gmp",
+"date": "11 DEC 2026",
+"photo": "sebi.jpg",
+"credit": "Wikimedia Commons",
+"tag": "STOCK MARKET NEWS",
+"title": "IPO ka *GMP* — SEBI ki warning",
+"sub": "Grey market premium par<br>bharosa kyun nahi?"
+},
+{
+"id": "09_2026-12-12_bank_complaint",
+"date": "12 DEC 2026",
+"photo": "notes100.jpg",
+"credit": "Pexels",
+"tag": "INVESTOR EDUCATION",
+"title": "Bank complaint ka *jawab nahi?*",
+"sub": "RBI draft rules +<br>Ombudsman — kya karein"
+},
+{
+"id": "10_2026-12-13_weekly_1",
+"date": "13 DEC 2026",
+"photo": "bse.jpg",
+"credit": "Wikimedia Commons",
+"tag": "WEEKLY UPDATE",
+"title": "Is week ka *market*",
+"sub": "7 – 11 December 2026<br>8 badi news ek saath"
+},
+{
+"id": "11_2026-12-14_oyo_ipo",
+"date": "14 DEC 2026",
+"photo": "notes500.jpg",
+"credit": "Pexels",
+"tag": "STOCK MARKET NEWS",
+"logos": [
+"OYO"
+],
+"lc": "#ee2e24",
+"title": "OYO IPO: *5 baatein*",
+"sub": "Price band ₹12 – 13 —<br>kya jaanna zaroori hai"
+},
+{
+"id": "12_2026-12-15_cpi_nov",
+"date": "15 DEC 2026",
+"photo": "veg.jpg",
+"py": "45%",
+"credit": "Pexels",
+"tag": "ECONOMY",
+"title": "Inflation *6.17%*",
+"sub": "November CPI — market<br>ke liye kya matlab?"
+},
+{
+"id": "13_2026-12-16_mf_rules",
+"date": "16 DEC 2026",
+"photo": "cash.jpg",
+"credit": "Pexels",
+"tag": "INVESTOR EDUCATION",
+"title": "Mutual fund ke *5 naye rules*",
+"sub": "SEBI 2026 — SIP karne<br>wale zaroor dekhein"
+},
+{
+"id": "14_2026-12-17_sensex_fall",
+"date": "17 DEC 2026",
+"photo": "red.jpg",
+"credit": "Pexels",
+"tag": "STOCK MARKET NEWS",
+"title": "Sensex *923 points* kyun gira?",
+"sub": "Wednesday, 16 December 2026<br>— 5 reasons"
+},
+{
+"id": "15_2026-12-18_oyo_atomberg",
+"date": "18 DEC 2026",
+"photo": "red2.jpg",
+"credit": "Pexels",
+"tag": "STOCK MARKET NEWS",
+"logos": [
+"OYO",
+"atomberg"
+],
+"lc": "#0b1626",
+"title": "1 din, *2 IPO listing*",
+"sub": "OYO vs Atomberg —<br>kaun kitna upar?"
+}
+]
