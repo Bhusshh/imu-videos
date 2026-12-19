@@ -23,12 +23,14 @@ Do not send the reel for approval until EVERY box is true. Put this checklist, t
 If a box cannot be met (e.g. image site blocked), STOP and tell the user exactly which box failed and why — never quietly ship a weaker reel.
 
 
-## 00b. THUMBNAIL ON BOTH PLATFORMS (user, 19 Dec 2026)
-- YouTube: upload thumbnail.jpg with vidiq_upload_image and set thumbnailImageId on the YouTube destination (as now).
-- Instagram: the vidIQ draft cannot set a Reel cover, so make the THUMBNAIL THE FIRST FRAME of the video:
-  ffmpeg -loop 1 -t 0.5 -i thumbnail.jpg (scaled/padded to 1080x1920, 30 fps, same codec) + silent audio, then concat in front of video.mp4
-  (concat demuxer, re-encode only that 0.5 s piece). Instagram uses the first frame as the cover; note in the approval message that the
-  user can also pick this frame as cover in the Instagram app if needed.
+## 00b. POSTER THUMBNAIL — SAME FORMAT EVERY REEL (user, 19 Dec 2026; sample pipeline/poster/sample_hdfc.jpg — PENDING USER APPROVAL)
+- Template: pipeline/poster/template.html (1080x1920). Fixed layout, change only the content:
+  real photo top (Wikimedia/Pexels, darkened, fades into navy #0b1626) · gold-outline "INDIAN MARKET UNCOVERED" pill top-left · date top-right (e.g. 19 DEC 2026)
+  · company LOGO in white card (only if a company is the news; else skip) · gold tag (STOCK MARKET NEWS / WEEKLY UPDATE / MARKET RECAP / INVESTOR EDUCATION)
+  · headline 3 lines max, ~112px, one key phrase in gold · 2-line subline · bottom gold rule with "News only · Not investment advice" + photo credit.
+- Keep headline inside y 285–1635 (Instagram grid crop). Render with Playwright, JPEG q92 -> thumbnail.jpg.
+- FIRST FRAME on BOTH platforms: prepend 0.5 s of thumbnail.jpg to the video (same 1080x1920, 30 fps, same codec, silent audio), concat demuxer.
+  Instagram uses the first frame as cover; YouTube Shorts also gets the same image via thumbnailImageId.
 
 ## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
 TOPIC PRIORITY (user, 16 Dec 2026: "ensure our reel is for Indian stock market and the investors"):
