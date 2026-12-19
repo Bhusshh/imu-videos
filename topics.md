@@ -15,3 +15,4 @@
 - 2026-12-16 (DAY 7) | Mutual fund ke 5 naye rules (SEBI 2026: direct default, fee caps, 50% overlap, debit freeze, transmission) | YT 5sSvmWRxCcY (uploaded ~5:16 PM; vidIQ showed no 6 PM schedule) | IG scheduled 6 PM | postId d682731f
 - 2026-12-17 (DAY 8) | Sensex 923 points kyun gira | YT N6ROX6RMfro (public 6 PM) | IG scheduled 6 PM | postId 60297b93
 - 2026-12-18 (DAY 9) | OYO vs Atomberg listing | YT scheduled 6 PM | IG scheduled 6 PM | postId 2602d0f8
+- 2026-12-19 (DAY 10) | HDFC Bank top officers leaving | user approved v2 (English on-screen text) ~4:08 PM | IG scheduled 6 PM | YT HELD: vidIQ drops the schedule, the 3:11 PM session publishes it at 6 PM, do NOT publish from another chat | postId 7730ebdc
