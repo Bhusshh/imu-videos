@@ -22,6 +22,14 @@ Do not send the reel for approval until EVERY box is true. Put this checklist, t
 [ ] Stills sheet viewed: no overlapping text, photos framed (use "fy" to move the crop), charts readable.
 If a box cannot be met (e.g. image site blocked), STOP and tell the user exactly which box failed and why — never quietly ship a weaker reel.
 
+
+## 00b. THUMBNAIL ON BOTH PLATFORMS (user, 19 Dec 2026)
+- YouTube: upload thumbnail.jpg with vidiq_upload_image and set thumbnailImageId on the YouTube destination (as now).
+- Instagram: the vidIQ draft cannot set a Reel cover, so make the THUMBNAIL THE FIRST FRAME of the video:
+  ffmpeg -loop 1 -t 0.5 -i thumbnail.jpg (scaled/padded to 1080x1920, 30 fps, same codec) + silent audio, then concat in front of video.mp4
+  (concat demuxer, re-encode only that 0.5 s piece). Instagram uses the first frame as the cover; note in the approval message that the
+  user can also pick this frame as cover in the Instagram app if needed.
+
 ## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
 TOPIC PRIORITY (user, 16 Dec 2026: "ensure our reel is for Indian stock market and the investors"):
  1st choice every weekday = a STOCK MARKET story from the last 1–2 trading days: Nifty/Sensex/Bank Nifty move and why, sector winners/losers,
