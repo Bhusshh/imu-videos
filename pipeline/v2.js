@@ -249,14 +249,14 @@ SCN.vchecks=(c,t,S)=>{const P=S.P,acc=P.col||'mint',lt=S.lt;bg2(c,t,acc);c.save(
 SCN.vcta=(c,t,S)=>{const P=S.P;bg2(c,t,'teal');c.save();push(c,S,0.03);kick2(c,S,P.kicker,'teal');
   (P.lines||[]).forEach(L=>{const at=S.A(L.at);if(t<at)return;rtxt(c,L.text,540,L.y,L.size||96,{scale:back((t-at)/0.4),alpha:clamp((t-at)/0.2),hi:L.hi||'teal'});S.ev(at,'pop',0.6)});
   if(P.save){const at=S.A(P.save.at);if(t>=at){const p=t-at,tap=p>0.7&&p<0.9?0.9:1,k=back(p/0.4)*tap;c.save();c.translate(540,1250);c.scale(k,k);glass(c,-260,-70,520,140,{col:'amber',fill:C('amber'),r:70,glowA:0.25});c.restore();
-    glyph(c,'bookmark',335,1250,0.5*k,'#07080B',t);txt(c,'SAVE KAR LO',565,1252,52,'#07080B',{scale:k,w:800});
+    glyph(c,'bookmark',335,1250,0.5*k,'#07080B',t);txt(c,(S.P.save&&S.P.save.text)||'SAVE KAR LO',565,1252,52,'#07080B',{scale:k,w:800});
     const hx=lerp(820,600,eout((p-0.2)/0.5)),hy=lerp(1420,1290,eout((p-0.2)/0.5));c.fillStyle='#fff';c.beginPath();c.arc(hx,hy,22-(tap<1?6:0),0,7);c.fill();if(p>0.7)shock(c,600,1290,t,at+0.7,'amber',20,120);S.ev(at,'pop',0.7);S.ev(at+0.7,'click',1)}}
   if(P.src)txt(c,P.src,540,1450,26,V.mute,{w:600,maxW:960});c.restore()};
 
 // END card
 SCN.vend=(c,t,S)=>{bg2(c,t,'teal');const lt=S.lt,k=back(lt/0.5);if(S.P.noBrand){rtxt(c,S.P.line||'Aise hi *aasaan updates* ke liye',540,760,64,{scale:k,hi:'teal'});
   const p=lt-0.3;chip(c,540,960,'+ FOLLOW','teal',{s:back(p/0.4)*(1+0.05*Math.sin(t*8)),size:70,dark:false});chip(c,540,1130,'SAVE · SHARE','amber',{s:back((p-0.3)/0.4),size:50,dark:false});S.ev(S.start+0.1,'boom',0.6);return}c.save();c.translate(540,760);c.scale(k,k);glass(c,-120,-120,240,240,{col:'vred',fill:C('vred'),r:56,glowA:0.3});c.restore();txt(c,'IMU',540,764,92,'#fff',{scale:k,w:800});
-  txt(c,'IndianMarketUncovered',540,960,64,'#fff',{alpha:clamp((lt-0.3)/0.3),w:800});rtxt(c,'Paisa · Policy · Duniya — *aasaan bhasha mein*',540,1040,40,{alpha:clamp((lt-0.5)/0.3),stroke:0,hi:'amber'});
+  txt(c,'IndianMarketUncovered',540,960,64,'#fff',{alpha:clamp((lt-0.3)/0.3),w:800});rtxt(c,S.P.tagline||'Paisa · Policy · Duniya — *aasaan bhasha mein*',540,1040,40,{alpha:clamp((lt-0.5)/0.3),stroke:0,hi:'amber'});
   const p=lt-0.8;if(p>0){chip(c,390,1200,'+ FOLLOW','teal',{s:back(p/0.4)*(1+0.04*Math.sin(t*8)),size:46,dark:false});chip(c,700,1200,'SAVE','amber',{s:back((p-0.2)/0.4),size:46,dark:false})}
   S.ev(S.start+0.1,'boom',0.6)};
 
