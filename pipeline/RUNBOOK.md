@@ -80,6 +80,7 @@ are OFF-brand: skip them. Prefer a data-driven "paradox" hook (e.g. "Dollar mazb
 - If images can't be downloaded (network refused), say so in the approval message and fall back to charts/text cards — not AI images.
 
 ## 0c. SUNDAY = WEEKLY UPDATE (user, 12 Dec 2026; reference style: @FinFactsWithManoj weekly update, not copied)
+- SUNDAY 11 AM (user, 20 Dec 2026): weekly reel is made by the Sunday 8:11 AM task (draft only), approved in the main chat ~10:20 AM, posted 11:00 AM IST. The daily 3:11 PM task runs Monday–Saturday only.
 - Every Sunday (IST) skip the normal topic: make "WEEKLY UPDATE · <Mon date>–<Fri date>" covering the last trading week, 1:45–2:15.
 - Hook card: "WEEKLY UPDATE / <dates>" + "N BIG UPDATES · 2 MIN". Then 7–10 items, ~10–12 s each, each beat with "step": "k/N" and
   "section": STOCK MARKET / BUSINESS / ECONOMY & POLICY. Indian-market first:
