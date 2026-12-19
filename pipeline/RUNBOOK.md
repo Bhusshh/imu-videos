@@ -32,6 +32,9 @@ If a box cannot be met (e.g. image site blocked), STOP and tell the user exactly
 - FIRST FRAME on BOTH platforms: prepend 0.5 s of thumbnail.jpg to the video (same 1080x1920, 30 fps, same codec, silent audio), concat demuxer.
   Instagram uses the first frame as cover; YouTube Shorts also gets the same image via thumbnailImageId.
 
+
+- LOGO SOURCES (19 Dec): pipeline/logos/ (verified: oyo.svg from Simple Icons npm package, hdfc.svg Wikimedia). For new logos try `npm pack simple-icons` (icons/<brand>.svg, official marks) before Wikimedia. Never use a text name card when the user can supply/allow the real logo — ask.
+
 ## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
 TOPIC PRIORITY (user, 16 Dec 2026: "ensure our reel is for Indian stock market and the investors"):
  1st choice every weekday = a STOCK MARKET story from the last 1–2 trading days: Nifty/Sensex/Bank Nifty move and why, sector winners/losers,

@@ -98,7 +98,7 @@
 "credit": "Pexels",
 "tag": "STOCK MARKET NEWS",
 "logos": [
-"OYO"
+"img:oyo.svg"
 ],
 "lc": "#ee2e24",
 "title": "OYO IPO: *5 baatein*",
@@ -139,7 +139,7 @@
 "credit": "Pexels",
 "tag": "STOCK MARKET NEWS",
 "logos": [
-"OYO",
+"img:oyo.svg",
 "atomberg"
 ],
 "lc": "#0b1626",

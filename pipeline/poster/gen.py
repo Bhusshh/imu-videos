@@ -7,7 +7,7 @@ def html(p):
     h=re.sub(r'\*(.+?)\*',r'<b>\1</b>',p['title'])
     logos=''
     if p.get('logos'):
-        logos='<div class="logos">'+''.join(f'<div class="logo">'+(f'<img src="{l[4:]}">' if l.startswith('img:') else f'<div class="nm" style="color:{p.get("lc","#0b1626")}">{l}</div>')+'</div>' for l in p['logos'])+'</div>'
+        logos='<div class="logos">'+''.join(f'<div class="logo">'+((f'<img src="{l[4:]}" style="height:auto;width:{p.get("lw",200)}px;margin:-40px 0">' if l.endswith('oyo.svg') else f'<img src="{l[4:]}">') if l.startswith('img:') else f'<div class="nm" style="color:{p.get("lc","#0b1626")}">{l}</div>')+'</div>' for l in p['logos'])+'</div>'
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}
 .ph{{background-image:url(ph/{p["photo"]});background-position:center {p.get("py","40%")}}}</style></head><body>
 <div class="ph"></div><div class="fade"></div>
