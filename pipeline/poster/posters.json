@@ -1,5 +1,93 @@
 [
 {
+"id": "00a_2026-11-01_us_midterms",
+"date": "01 NOV 2026",
+"photo": "capitol.jpg",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"title": "3 November: *America vote* karega",
+"sub": "Asar aapke portfolio<br>par bhi pad sakta hai"
+},
+{
+"id": "00b_2026-11-02_crypto_hack_method",
+"date": "02 NOV 2026",
+"photo": "hack.jpg",
+"credit": "Pexels",
+"tag": "INVESTOR EDUCATION",
+"title": "1 click = *wallet khaali*",
+"sub": "Hackers crypto kaise<br>churaate hain?"
+},
+{
+"id": "00c_2026-11-02_apple_results",
+"date": "02 NOV 2026",
+"photo": "apple.jpg",
+"py": "35%",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"title": "Apple ke *results* — 2 November",
+"sub": "Ek company, poori duniya<br>ki nazar — kya dekhna hai"
+},
+{
+"id": "00d_2026-11-03_nasdaq_fall",
+"date": "03 NOV 2026",
+"photo": "ts2.jpg",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"title": "Nasdaq record se *~6% neeche*",
+"sub": "Sirf 17 din mein —<br>3 kaaran"
+},
+{
+"id": "00e_2026-11-04_fii_outflow",
+"date": "04 NOV 2026",
+"photo": "bse.jpg",
+"credit": "Wikimedia Commons",
+"tag": "STOCK MARKET NEWS",
+"title": "FII ne nikaale *₹3 lakh crore*",
+"sub": "2026 mein record selling —<br>kyun?"
+},
+{
+"id": "00f_2026-11-06_binance_hack",
+"date": "06 NOV 2026",
+"photo": "hack2.jpg",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"logos": [
+"img:binance.svg"
+],
+"title": "*$6.3 billion* gaayab, 20 minute mein",
+"sub": "Crypto history ki<br>sabse badi chori"
+},
+{
+"id": "00g_2026-11-07_ai_bubble",
+"date": "07 NOV 2026",
+"photo": "city.jpg",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"title": "Kya AI ek *bubble* hai?",
+"sub": "2000 ka dot-com crash<br>aur aaj ke 3 signs"
+},
+{
+"id": "00h_2026-11-10_nvidia",
+"date": "10 NOV 2026",
+"photo": "gpu.jpg",
+"credit": "Pexels",
+"tag": "GLOBAL MARKETS",
+"logos": [
+"img:nvidia.svg"
+],
+"title": "AI ke peeche *ek company*",
+"sub": "NVIDIA ki chips ki kahani —<br>investors ke liye"
+},
+{
+"id": "01b_2026-12-06_rbi_50bps",
+"date": "06 DEC 2026",
+"photo": "notes500.jpg",
+"credit": "Pexels",
+"tag": "RBI POLICY",
+"title": "RBI ka *50 bps* jhatka",
+"sub": "Repo rate 5.50% → 6.00% —<br>EMI badhegi?"
+},
+{
 "id": "01_2026-12-06_rbi_repo",
 "date": "06 DEC 2026",
 "photo": "rbi.jpg",
