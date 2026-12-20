@@ -16,4 +16,4 @@
 - 2026-12-17 (DAY 8) | Sensex 923 points kyun gira | YT N6ROX6RMfro (public 6 PM) | IG scheduled 6 PM | postId 60297b93
 - 2026-12-18 (DAY 9) | OYO vs Atomberg listing | YT scheduled 6 PM | IG scheduled 6 PM | postId 2602d0f8
 - 2026-12-19 (DAY 10) | HDFC Bank top officers leaving | v2 with English on-screen text, approved | YT https://www.youtube.com/watch?v=F2D0kXwCAZQ (published 6:00 PM; vidIQ dropped the YT schedule, so it was held and sent at 6 PM) | IG https://www.instagram.com/reel/DhIVdgoTX8i/ | postId 7730ebdc
-- 2026-12-20 (SUNDAY WEEKLY #2) | Weekly update 14–18 Dec 2026 | DRAFT, waiting for approval (target 11 AM) | postId 67f0a5e6
+- 2026-12-20 (SUNDAY WEEKLY #2) | Weekly update 14–18 Dec 2026 | approved, posted ~11:05 AM | YT https://www.youtube.com/watch?v=3oJeHk_nQ1k | IG https://www.instagram.com/reel/DhKKKSjNMqT/ | postId 67f0a5e6
