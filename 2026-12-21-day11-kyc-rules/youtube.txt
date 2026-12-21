@@ -1,0 +1,27 @@
+SEBI ke naye KYC rules 24 December se: Demat walon ke liye 5 baatein | Money, Policy & World
+---
+Demat account ya mutual fund hai? SEBI ke naye KYC rules 24 December 2026 se lagu honge. Kya badlega, aur aapko kya check karna hai: 5 points, easy Hinglish mein.
+
+✅ #1 Details ek baar, kaam baar-baar: broker ko KYC, income range, occupation jaisi details 3 working days mein KRA (KYC Registration Agency) par upload karni hongi
+✅ #2 Mobile number: KRA record mein Aadhaar-linked aur verified hai, to naye broker ke liye dobara verify karna optional
+✅ #3 Naam badla: PAN aur Aadhaar mein naya naam hai to alag proof nahi; warna marriage certificate, passport ya gazette notification
+✅ #4 Account band: broker 5 working days mein KRA ko batayega, KRA 2 working days mein record delink/update karega. Mutual fund: 6 mahine zero balance ke baad us fund company ko KYC updates band
+✅ #5 Check karo: KRA website par PAN se KYC status, aur PAN-Aadhaar link. Validated nahi hai to naya broker extra details maang sakta hai
+ℹ️ SEBI ne sabko dobara KYC karne ko nahi bola hai. "KYC update karo" wale anjaan links par click mat karo.
+
+💬 Aapke kitne demat accounts hain, 1 ya zyaada? Comment karo.
+
+Sources (opened 21 Dec 2026):
+- SEBI circular HO/38/14/(25)2026-MIRSD-POD3, 25 Nov 2026: https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795605346389.pdf
+- Moneylife: https://www.moneylife.in/article/sebi-eases-kyc-norms-simplifies-account-opening-process-and-reduces-documentation-for-investors/82283.html
+- MediaNama: https://www.medianama.com/2026/11/223-sebi-kras-kyc-data-sharing/
+- Kotak Neo: https://www.kotakneo.com/news/regulations/sebi-new-kyc-rules-from-december-24-2026-ease-demat-account-opening-with-six-key-changes/
+- CalcGuru (no repeat KYC): https://calcguru.in/tax-updates/sebi-kyc-simplification-kra-client-onboarding-24-december-2026/
+- HyperVerge (KYC status check): https://hyperverge.co/blog/sebi-kyc-guidelines/
+- Demat accounts, 24.65 crore at end-Nov 2026 (CDSL + NSDL): https://productgrowth.in/numbers/demat-accounts-india/
+- Nifty/Sensex 18 Dec close: https://insights.dsij.in/dsijarticledetail/sensex-slumps-481-points-nifty-50-slips-below-25600-psu-banks-under-pressure-61106
+Rahul is only an example. Photos: Pexels (free licence) 7873553, 357514, 17018372, 7567443, 8382613, 11391947, 5717728, 36740854.
+
+Disclaimer: This content is for general educational and informational purposes only. It does not constitute investment advice, research recommendations or an offer to buy or sell securities. The creator does not claim SEBI registration. Viewers should conduct independent research and consult appropriately registered professionals before making financial decisions.
+
+#SEBI #KYC #DematAccount #KYCRules #MutualFunds #StockMarketIndia #ShareMarket #Investing #SIP #InvestorEducation #DAY11 #MoneyPolicyWorld #IndianMarketUncovered #Shorts
