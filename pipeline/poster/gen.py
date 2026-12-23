@@ -1,7 +1,9 @@
-import json,sys,re
+import json,sys,re,os
+HERE=os.path.dirname(os.path.abspath(__file__)); FONTS=os.path.join(HERE,'..','fonts'); WD=os.getcwd()
 from playwright.sync_api import sync_playwright
 P=json.load(open(sys.argv[1]))
-CSS=open('/home/claude/imu-videos/pipeline/poster/template.html').read().split('<style>')[1].split('</style>')[0]
+CSS=open(os.path.join(HERE,'template.html')).read().split('<style>')[1].split('</style>')[0]
+CSS=CSS.replace('url(mukta-latin-','url(file://'+os.path.abspath(FONTS)+'/mukta-latin-')
 CSS+=".logo .nm{font-weight:800;font-size:64px;color:#0b1626;line-height:1;padding:4px 6px}.logos{display:flex;gap:22px}"
 def html(p):
     h=re.sub(r'\*(.+?)\*',r'<b>\1</b>',p['title'])
@@ -17,7 +19,8 @@ def html(p):
 with sync_playwright() as pw:
     b=pw.chromium.launch(); pg=b.new_page(viewport={'width':1080,'height':1920})
     for p in P:
-        open('_t.html','w').write(html(p)); pg.goto('file:///home/claude/posters/_t.html'); pg.wait_for_timeout(400)
+        open('_t.html','w').write(html(p)); pg.goto('file://'+os.path.join(WD,'_t.html')); pg.wait_for_timeout(400); pg.evaluate('document.fonts.ready')
+        assert pg.evaluate("document.fonts.check('800 40px M')"), 'POSTER FONT NOT LOADED'
         # fit: mid block must end above 1560; shrink headline if needed
         fs=112
         while pg.evaluate("document.getElementById('mid').getBoundingClientRect().bottom")>1560 and fs>80:
