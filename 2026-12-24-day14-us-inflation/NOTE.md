@@ -1,0 +1,3 @@
+DAY 14 draft: vidIQ postId f46bbccc-9390-466c-b8db-2da3c6b7adb2 (revision 249123fa-64df2d11), YouTube publicationId f3f581f7-0a15-4419-82f3-1865b7c032be, Instagram publicationId 489f88fd-9a19-4440-9c19-8419f73ce9bd, both scheduledFor 18:00 IST on the draft. Not published (3:11 PM run never publishes). vidIQ uploadId 1177bbb6-54a6-4d7d-ae53-095f8328b676, thumbnail imageId 366a0d80-3d2d-4d36-953a-c1bbd00dc4e9.
+Viral check: vidIQ balance 10 credits (<25) -> outlier search skipped; WebSearch only.
+Photo note: Pexels 6534073 is the Tennessee State Office Building, not the US Fed (it was labelled "Fed building" in the 13 Dec weekly) -> not used.
