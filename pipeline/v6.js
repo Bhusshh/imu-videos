@@ -96,10 +96,10 @@ window.renderCoverV6=(P)=>{const c=ctx;c.setTransform(1,0,0,1,0,0);kbg(c,1,'255,
 // PART HOOK: "PART 1/4" badge, character card (EXAMPLE), big ₹ number ticking down. Frame 1 reads as a poster.
 SCN.kpart=(c,t,S)=>{const P=S.P,lt=S.lt,dn=S.A(P.downAt);kbg(c,t,'255,159,28');c.save();kcam(c,S,0.06,dn+1.1,t);
   kpill(c,P.part,540,318,{bg:K6.red,fg:'#fff',sz:34});txt(c,P.kicker,540,392,32,K6.gold,{w:800,maxW:960});
-  // character card
-  c.save();c.fillStyle=K6.card;rr(c,170,450,740,150,75);c.fill();c.strokeStyle='rgba(255,197,66,.5)';c.lineWidth=3;rr(c,170,450,740,150,75);c.stroke();
+  // character card (optional: only when P.who is given)
+  if(P.who){c.save();c.fillStyle=K6.card;rr(c,170,450,740,150,75);c.fill();c.strokeStyle='rgba(255,197,66,.5)';c.lineWidth=3;rr(c,170,450,740,150,75);c.stroke();
   c.fillStyle=K6.saff;c.beginPath();c.arc(250,525,52,0,7);c.fill();txt(c,'R',250,528,62,'#08101F',{w:800});
-  txt(c,P.who,330,505,46,K6.txt,{w:800,align:'left'});txt(c,P.whoSub,330,555,24,K6.mute,{w:700,align:'left',maxW:560});c.restore();
+  txt(c,P.who,330,505,46,K6.txt,{w:800,align:'left'});txt(c,P.whoSub,330,555,24,K6.mute,{w:700,align:'left',maxW:560});c.restore()}
   const q=eio(clamp((t-dn)/1.2)),v=lerp(P.from,P.to,q),down=q>0.02;
   txt(c,down&&q>0.5?P.labelTo:P.label,540,690,40,K6.mute,{w:700});
   const pulse=1+0.02*Math.sin(t*6);c.save();c.translate(540,840);c.scale(pulse,pulse);glow(c,0,0,430,down?'255,77,94':'255,197,66',0.24);txt(c,kfmt(v),0,0,190,down?K6.red:K6.gold,{stroke:16,sc:'rgba(0,0,0,.65)',maxW:980});c.restore();

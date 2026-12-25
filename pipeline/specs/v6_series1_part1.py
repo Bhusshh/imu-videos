@@ -1,6 +1,6 @@
 # STYLE v6 SAMPLE · SERIES "Rahul ka ₹1 lakh: 2026 ki kahani" · PART 1 of 4 (made 25 Dec 2026). Not for posting without approval.
 # Language (user, 25 Dec 2026): dates said as "ek January" (Hindi day + English month), common English words ("saving", not "bachat"), curiosity while listening.
-# Rahul is an EXAMPLE character (said on screen). Every market number is real:
+# Rahul is an EXAMPLE character: named only in the voice/captions, not in on-screen graphics (user, 25 Dec 2026); the Instagram caption says he is an example. Every market number is real:
 # - Nifty 50 close 31 Dec 2025: 26,129.60 -- Business Standard capital-market news (31 Dec 2025); also marketcalls 2026 review, multibagg 21 Dec 2026.
 # - West Asia conflict began 28 Feb 2026 -> crude up, heavy foreign selling; FPIs withdrew more than ₹1 lakh crore in March 2026;
 #   Nifty close 30 Mar 2026: 22,331.40 -- HDFC Sky "Indian stock market 2026: the year in 10 charts" (19 Dec 2026).
@@ -10,12 +10,12 @@ SRC_HS = 'Source: HDFC Sky (19 Dec 2026) · Business Standard (31 Dec 2025)'
 SPEC = {'slug': 'v6_series1_part1', 'tempo': 1.2, 'brand': False, 'engine': 'engine3.html', 'coverFn': 'renderCoverV6', 'style': 'v6',
  'images': [],
  'keywords': ['rahul', 'nifty', 'lakh', 'saving', 'clue', 'war', 'crude', 'march', 'correction', 'becha', 'ruka', 'part', 'follow', 'basket'],
- 'cover': {'part': 'PART 1/4', 'kicker': '2026 KI KAHANI', 'big': '₹1,00,000', 'bigTo': '₹85,464', 'line1': 'Rahul ki *saving*', 'line2': '90 din mein *kya hua?*', 'date': 'EXAMPLE STORY · REAL NIFTY DATA'},
+ 'cover': {'part': 'PART 1/4', 'kicker': '2026 KI KAHANI', 'big': '₹1,00,000', 'bigTo': '₹85,464', 'line1': '₹1 lakh ki *saving*', 'line2': '90 din mein *kya hua?*', 'date': 'NIFTY 2026 · REAL DATA'},
  'beats': [
   {'tts': 'Ek January twenty twenty six. Rahul ने अपनी पूरी saving, एक लाख रुपये, Nifty में invest कर दी। लगभग नब्बे दिन बाद, उसने app खोला, और number देखकर उसके हाथ काँपने लगे।',
    'roman': 'Ek January twenty twenty six. Rahul ne apni poori saving, ek lakh rupaye, Nifty mein invest kar di. Lagbhag nabbe din baad, usne app khola, aur number dekhkar uske haath kaanpne lage.',
    'cap': 'Ek January 2026. Rahul ne apni poori saving, ₹1 lakh, Nifty mein invest kar di. Lagbhag 90 din baad, usne app khola, aur number dekhkar uske haath kaanpne lage.',
-   'scene': {'type': 'kpart', 'part': 'PART 1/4', 'kicker': 'RAHUL KI SAVING · 2026 KI KAHANI', 'who': 'Rahul · EXAMPLE', 'whoSub': 'Kahani example hai · Nifty ke numbers asli',
+   'scene': {'type': 'kpart', 'part': 'PART 1/4', 'kicker': '2026 KI KAHANI · ₹1 LAKH SAVING',
              'from': 100000, 'to': 85464, 'downAt': 'app khola', 'label': 'Ek January 2026 ko invest', 'labelTo': '30 March 2026 ko value', 'chg': '−₹14,536 in 90 din',
              'src': 'Illustrative: Nifty 50 level only · ' + SRC_HS}},
   {'tts': 'एक लाख, अब सिर्फ़ eighty five thousand four hundred sixty four।',
@@ -39,9 +39,9 @@ SPEC = {'slug': 'v6_series1_part1', 'tempo': 1.2, 'brand': False, 'engine': 'eng
              'defAt': 'correction', 'def': 'CORRECTION = 10%+ girawat', 'src': SRC_HS}},
   {'tts': 'उसी रात Rahul के phone पर best friend का message आया: भाई, सब बेच दे, market और गिरेगा!',
    'roman': 'Usi raat Rahul ke phone par best friend ka message aaya: bhai, sab bech de, market aur girega!',
-   'scene': {'type': 'kchat', 'from': 'Best friend (example)', 'msg': 'Bhai, sab bech de!', 'msg2': 'Market aur girega', 'at': 'bhai', 'at2': 'market aur', 'title': '30 March, raat 11:48'}},
+   'scene': {'type': 'kchat', 'from': 'Best friend', 'msg': 'Bhai, sab bech de!', 'msg2': 'Market aur girega', 'at': 'bhai', 'at2': 'market aur', 'title': '30 March, raat 11:48'}},
   {'tts': 'और सच कहूँ? आगे जो हुआ, वो Rahul ने सोचा भी नहीं था। Rahul ने बेचा, या रुका? और आज उसके एक लाख कितने हैं? Answer, part two में। Follow करो, वरना ये कहानी अधूरी रह जाएगी।',
    'roman': 'Aur sach kahoon? Aage jo hua, wo Rahul ne socha bhi nahi tha. Rahul ne becha, ya ruka? Aur aaj uske ek lakh kitne hain? Answer, part two mein. Follow karo, warna ye kahaani adhoori reh jaayegi.',
    'cap': 'Aur sach kahoon? Aage jo hua, wo Rahul ne socha bhi nahi tha. Rahul ne becha, ya ruka? Aur aaj uske ₹1 lakh kitne hain? Answer, Part 2 mein. Follow karo, warna ye kahaani adhoori reh jaayegi.',
    'scene': {'type': 'kcliff', 'a': 'BECHA?', 'b': 'RUKA?', 'q': 'Aaj ₹1 lakh = *₹?????*', 'qAt': 'aaj uske', 'next': 'PART 2 →', 'nextAt': 'answer', 'followAt': 'follow',
-             'note': 'Kahani example hai · koi advice nahi', 'src': 'For information only · Not investment advice'}}]}
+             'note': 'Sirf jaankaari · koi advice nahi', 'src': 'For information only · Not investment advice'}}]}
