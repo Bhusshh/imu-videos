@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:600;src:url(file:///home/claude/imu-videos/pipeline/fonts/mukta-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(file:///home/claude/imu-videos/pipeline/fonts/mukta-latin-800-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;font-family:M;color:#fff;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#13284a 0%,#0b1626 70%)}
+.wm{position:absolute;top:84px;left:60px;font-weight:600;font-size:26px;opacity:.85;display:flex;gap:12px;align-items:center}
+.wm i{background:#e23b3b;color:#fff;font-style:normal;font-weight:800;font-size:18px;padding:2px 8px;border-radius:5px}
+h1{position:absolute;top:150px;left:0;right:0;text-align:center;font-weight:800;font-size:72px}
+h1 b{color:#f5b335}
+.sub{position:absolute;top:248px;left:0;right:0;text-align:center;font-weight:600;font-size:34px;opacity:.8}
+.list{position:absolute;top:320px;left:60px;right:60px}
+.row{display:flex;align-items:center;gap:26px;height:104px;border-bottom:1px solid rgba(255,255,255,.1);opacity:0;transform:translateX(40px)}
+.cal{width:118px;height:88px;border-radius:12px;overflow:hidden;background:#fff;text-align:center;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.cal .m{background:#e23b3b;color:#fff;font-weight:800;font-size:22px;letter-spacing:2px;height:28px;line-height:30px}
+.cal .d{color:#0b1626;font-weight:800;font-size:50px;line-height:60px}
+.day{width:88px;font-weight:800;font-size:32px;color:#f5b335;flex:none}
+.nm{font-weight:600;font-size:38px;flex:1}
+.lw{font-weight:800;font-size:19px;letter-spacing:1px;color:#0b1626;background:#f5b335;padding:5px 10px;border-radius:6px}
+.mu{font-weight:800;font-size:20px;letter-spacing:1px;color:#0b1626;background:#4ad991;padding:5px 10px;border-radius:6px}
+.wk{position:absolute;top:1400px;left:60px;right:60px;border:2px solid rgba(255,255,255,.2);border-radius:16px;padding:22px 26px;opacity:0}
+.wk .t{font-weight:800;font-size:30px;color:#9fb3d1}
+.wk .v{font-weight:600;font-size:32px;margin-top:8px;line-height:1.35}
+.save{position:absolute;top:1640px;left:0;right:0;text-align:center;opacity:0}
+.save span{display:inline-block;font-weight:800;font-size:40px;color:#0b1626;background:#f5b335;padding:12px 34px;border-radius:40px}
+.src{position:absolute;top:1760px;left:0;right:0;text-align:center;font-weight:600;font-size:24px;opacity:.6}
+</style></head><body>
+<div class="wm"><i>IMU</i>@indianmarketuncovered</div>
+<h1><b>2027</b>: Market closed on</h1>
+<div class="sub">10 weekday holidays · NSE &amp; BSE</div>
+<div class="list" id="L"></div>
+<div class="wk" id="W"><div class="t">Also holidays, but on Saturday/Sunday (no trading day lost)</div>
+<div class="v">6 Mar · 1 May · 15 Aug · 4 Sep · 2 Oct ·<br>9 Oct · 30 Oct · 14 Nov · 25 Dec</div></div>
+<div class="save" id="S"><span>SAVE THIS LIST</span></div>
+<div class="src">Source: NSE circular 173/2026 (22 Dec 2026) · For information only · Not investment advice</div>
+<script>
+const H=[["JAN",26,"Tue","Republic Day",""],["MAR",10,"Wed","Id-Ul-Fitr",""],["MAR",22,"Mon","Holi","lw"],["MAR",26,"Fri","Good Friday","lw"],
+["APR",14,"Wed","Ambedkar Jayanti",""],["APR",15,"Thu","Ram Navami",""],["APR",19,"Mon","Mahavir Jayanti","lw"],["MAY",17,"Mon","Bakri Id","lw"],
+["JUN",16,"Wed","Muharram",""],["OCT",29,"Fri","Diwali","lwmu"]];
+const L=document.getElementById('L');
+H.forEach(h=>{const r=document.createElement('div');r.className='row';
+r.innerHTML='<div class="cal"><div class="m">'+h[0]+'</div><div class="d">'+h[1]+'</div></div><div class="day">'+h[2]+'</div><div class="nm">'+h[3]+'</div>'+
+(h[4].includes('lw')?'<span class="lw">LONG WEEKEND</span>':'')+(h[4].includes('mu')?'&nbsp;<span class="mu">MUHURAT</span>':'');L.appendChild(r)});
+window.setT=function(t){const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+document.querySelectorAll('.row').forEach((r,i)=>{const p=ease((t-0.2-i*0.22)/0.4);r.style.opacity=p;r.style.transform='translateX('+(40*(1-p))+'px)'});
+document.getElementById('W').style.opacity=ease((t-2.6)/0.5);
+const s=ease((t-3.3)/0.4);const S=document.getElementById('S');S.style.opacity=s;S.style.transform='scale('+(0.9+0.1*s)+')';}
+</script></body></html>
