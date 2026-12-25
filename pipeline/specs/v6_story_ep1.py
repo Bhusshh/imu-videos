@@ -9,10 +9,10 @@
 # - India imports heavily (HDFC Sky market report 8 Oct 2026). Correction = 10%+ fall (common term).
 # Maths (ILLUSTRATIVE, index level only): ₹1,00,000 x 22,331.40/26,129.60 = ₹85,464 (−14.54%).
 SRC_HS = 'Source: HDFC Sky (19 Dec 2026) · Business Standard (31 Dec 2025)'
-SPEC = {'slug': 'v6_story_ep1', 'tempo': 1.25, 'brand': False, 'engine': 'engine3.html', 'coverFn': 'renderCoverV6', 'style': 'v6',
+SPEC = {'slug': 'v6_story_ep1', 'tempo': 1.25, 'brand': False, 'engine': 'engine3.html', 'coverFn': 'renderCoverV6c', 'style': 'v6',
  'images': [],
  'keywords': ['nifty', 'lakh', 'saving', 'clue', 'war', 'iran', 'crude', 'oil', 'march', 'hormuz', 'correction', 'follow', 'basket', 'india'],
- 'cover': {'part': 'NAYI KAHANI', 'kicker': 'WAR · OIL · NIFTY 2026', 'big': '₹1,00,000', 'bigTo': '₹85,464', 'line1': '90 din mein', 'line2': '*₹14,536 gaye!*', 'date': 'REAL NIFTY DATA'},
+ 'cover': {'date': 'REAL STORY · 2026', 'tag': 'STOCK MARKET STORY', 'lines': ['War ne *₹14,536*', 'kha liye!'], 'sub': ['₹1 lakh Nifty mein lagaye the.', '90 din baad... phir kya hua?'], 'barR': 'Real Nifty data'},
  'beats': [
   {'tts': 'Ek January twenty twenty six. Rahul ने अपनी पूरी saving, एक लाख रुपये, Nifty में invest कर दी। लगभग नब्बे दिन बाद, उसने app खोला, और number देखकर उसके हाथ काँपने लगे।',
    'roman': 'Ek January twenty twenty six. Rahul ne apni poori saving, ek lakh rupaye, Nifty mein invest kar di. Lagbhag nabbe din baad, usne app khola, aur number dekhkar uske haath kaanpne lage.',
