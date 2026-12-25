@@ -31,9 +31,12 @@ HOOK (0–3) → STAKE: why this hits your money (3–10) → 2–3 beats, each 
 Curiosity tools: clues, a countdown, a choice ("becha ya ruka?"), a hidden number ("₹?????"), a message on a phone, "aage jo hua…".
 
 ## 4. Series format (Bhushan, 25 Dec 2026)
-- 4 parts, one story, posted on consecutive days (or Part 1 on a weekday, rest daily). Every part: own hook in the first 3 s that works for a
-  new viewer (one line recap), education inside the story, cliffhanger in the last 5 s, on-screen "PART n/4" pill and "PART n+1 →" end card.
-- Characters are EXAMPLES (say it on screen); market numbers, dates and events are real and sourced. No real people as characters.
+- One story over several parts, posted on consecutive days. Every part: own hook in the first 3 s that works for a new viewer (one line
+  recap), education inside the story, cliffhanger in the last 5 s ending "agle part mein".
+- Bhushan, 25 Dec 2026: NEVER say or show how many parts there are (no "Part 1/4", no "4-part series") on the reel.
+- Bhushan, 25 Dec 2026: no character name and no "example" label in on-screen text; tell the story with an ANIMATED CHARACTER on screen
+  (code-drawn, like the lib.js rig, not AI pictures). Names may be spoken (pending his answer). The Instagram caption says the character is an example.
+- Market numbers, dates and events are real and sourced. No real people as characters.
 - Caption first line: "PART n/4 · <series name>". Pin Part 1 on the profile; each caption names the previous part.
 
 ## 5. Look (pipeline/v6.js, engine3.html)
@@ -42,7 +45,7 @@ Curiosity tools: clues, a countdown, a choice ("becha ya ruka?"), a hidden numbe
   callouts), kfall (A→B fall + %), kgap (target meter), kdots (Nifty 50 basket), kflow (cause → effect clues), kchat (phone message),
   kcliff (choice + hidden number + PART n+1), kcta (question + follow). v5 scenes (tcandle, tlogo, tphoto) still work for real charts/logos/photos.
 - SAFE ZONE: key content y 280–1180; captions centred at y 1300; nothing important below y 1440 or in the right 200 px below y 1100.
-- Source chip sits at the top (y≈252) so Instagram never covers it.
+- Bhushan, 25 Dec 2026: on-screen sources go at the VERY BOTTOM of the frame (small line).
 - Captions: 2–3 words, 76 px, active word on a saffron pill, numbers as digits ("₹85,464", "26,130") via the beat's `cap` field.
 - Real photos and logos: use when they carry information (a company in the news, a building in the news). Not required on every reel.
 
