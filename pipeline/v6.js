@@ -13,7 +13,7 @@ function kpill(c,s,x,y,{bg=K6.gold,fg='#08101F',sz=30,a=1,scale=1}={}){if(a<=0.0
   c.fillStyle=bg;rr(c,-w/2,-sz*0.85,w,sz*1.7,sz*0.85);c.fill();c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.fillText(s,0,2);c.restore()}
 // small source chip pinned at the top (under watermark) so it never hides under Instagram's caption area
 function ksrc(c,S,text){if(!text)return;const a=clamp((S.lt-0.3)/0.4)*0.92;c.save();c.globalAlpha=a;c.font=font(22,700);const w=Math.min(1000,c.measureText(text).width+44);
-  c.fillStyle='rgba(3,8,18,.78)';rr(c,540-w/2,232,w,40,20);c.fill();c.restore();txt(c,text,540,253,22,K6.mute,{w:700,alpha:a,maxW:960})}
+  const y=(window.SRC_Y||1872);c.fillStyle='rgba(3,8,18,.82)';rr(c,540-w/2,y-20,w,40,20);c.fill();c.restore();txt(c,text,540,y+1,22,K6.mute,{w:700,alpha:a,maxW:960})}
 function kcam(c,S,z=0.05,punch=null,t=0){let k=1+z*eio(S.lt/Math.max(1,S.dur));if(punch!=null){const p=(t-punch)/0.25;if(p>=0&&p<1)k+=0.05*Math.sin(p*Math.PI)}c.translate(540,760);c.scale(k,k);c.translate(-540,-760)}
 const kfmt=v=>'₹'+Math.round(v).toLocaleString('en-IN');
 
@@ -168,4 +168,99 @@ SCN.kcliff=(c,t,S)=>{const P=S.P,lt=S.lt,qa=S.A(P.qAt),na=S.A(P.nextAt),fa=S.A(P
   if(t>=na){const k=back((t-na)/0.4);c.save();c.translate(540,830);c.scale(k,k);c.fillStyle=K6.red;rr(c,-260,-80,520,160,40);c.fill();txt(c,P.next,0,4,88,'#fff',{w:800});c.restore();S.ev(na,'boom',0.7)}
   if(t>=fa){kpill(c,'+ FOLLOW · Part 2 miss mat karo',540,1010,{bg:K6.gold,sz:44,scale:back((t-fa)/0.4)*(1+0.04*Math.sin(t*9))});S.ev(fa,'pop',0.8)}
   txt(c,P.note,540,1110,30,K6.mute,{w:700,alpha:clamp((lt-0.6)/0.4)});
+  c.restore();ksrc(c,S,P.src)};
+
+// ===== v6.1 story scenes: animated character + news graphics (25 Dec 2026) =====
+function kchar(c,t,seq,{x=540,base=1250,sc=0.8}={}){const m=moodAt(t,seq);c.save();c.translate(x,base);c.scale(sc,sc);c.translate(-540,-1260);rahul(c,t,m);c.restore()}
+// HOOK with character: ₹ number above his head, day counter, he checks the phone and is shocked
+SCN.kchook=(c,t,S)=>{const P=S.P,lt=S.lt,dn=S.A(P.downAt);kbg(c,t,'255,159,28');c.save();kcam(c,S,0.05,dn+1.1,t);
+  kpill(c,P.pill,540,300,{bg:K6.red,fg:'#fff',sz:32});txt(c,P.kicker,540,365,30,K6.gold,{w:800,maxW:960});
+  const q=eio(clamp((t-dn)/1.2)),v=lerp(P.from,P.to,q),down=q>0.02;
+  txt(c,down&&q>0.5?P.labelTo:P.label,540,440,36,K6.mute,{w:700});
+  c.save();c.translate(540,555);c.scale(1+0.02*Math.sin(t*6),1+0.02*Math.sin(t*6));glow(c,0,0,400,down?'255,77,94':'255,197,66',0.24);txt(c,kfmt(v),0,0,170,down?K6.red:K6.gold,{stroke:16,sc:'rgba(0,0,0,.65)',maxW:980});c.restore();
+  if(t>=dn+1.1){kpill(c,'▼ '+P.chg,540,690,{bg:K6.red,fg:'#fff',sz:40,scale:back((t-dn-1.1)/0.4)});S.ev(dn+1.1,'hit',0.9)}
+  else{const s0=S.start+0.6,p=clamp((t-s0)/Math.max(0.5,dn-s0)),d=Math.round(89*eio(p));
+    kpill(c,d<1?'DAY 0 · Nifty mein invest':'DAY '+d+' · '+(d<30?'January':d<59?'February':'March'),540,690,{bg:d<1?'rgba(31,211,138,.95)':'rgba(12,24,48,.95)',fg:d<1?'#04121A':K6.gold,sz:36});
+    if(d>0&&d%10===0)S.ev(s0+(dn-s0)*p,'tick',0.25)}
+  if(t>=dn)S.ev(dn,'riser',0.5);
+  shake(c,t,dn+1.1,8);kchar(c,t,[[S.start,'neutral'],[dn,'thinking'],[dn+1.0,'shocked']],{base:1255,sc:0.74});
+  c.restore();ksrc(c,S,P.src)};
+
+// WAR: radar screen, sweep, two strike arcs into the target, flashes, WAR stamp, siren tint
+SCN.kwar=(c,t,S)=>{const P=S.P,lt=S.lt,st=S.A(P.at),wa=S.A(P.warAt);kbg(c,t,'255,77,94');
+  const siren=t>=wa?0.5+0.5*Math.sin(t*9):0;if(siren){c.fillStyle=`rgba(255,40,60,${0.10*siren})`;c.fillRect(0,0,W,H)}
+  c.save();kcam(c,S,0.05,wa,t);shake(c,t,wa,14);
+  kpill(c,P.date,540,300,{bg:K6.red,fg:'#fff',sz:34,scale:back(lt/0.35)});kh(c,P.title,540,385,64,{a:eout(lt/0.3)});
+  const cx=540,cy=780,R=330;c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();
+  const g=c.createRadialGradient(cx,cy,0,cx,cy,R);g.addColorStop(0,'rgba(10,40,30,.95)');g.addColorStop(1,'rgba(2,12,10,.95)');c.fillStyle=g;c.fillRect(cx-R,cy-R,2*R,2*R);
+  c.strokeStyle='rgba(31,211,138,.25)';c.lineWidth=2;for(let r=80;r<=R;r+=80){c.beginPath();c.arc(cx,cy,r,0,7);c.stroke()}c.beginPath();c.moveTo(cx-R,cy);c.lineTo(cx+R,cy);c.moveTo(cx,cy-R);c.lineTo(cx,cy+R);c.stroke();
+  // stylised land blobs (not a map)
+  c.fillStyle='rgba(31,211,138,.10)';c.beginPath();c.ellipse(cx+90,cy-40,170,120,0.3,0,7);c.fill();c.beginPath();c.ellipse(cx-180,cy+60,120,90,-0.4,0,7);c.fill();
+  const ang=(t*2.2)%(Math.PI*2);const sg=c.createConicGradient?c.createConicGradient(ang-0.6,cx,cy):null;
+  if(sg){sg.addColorStop(0,'rgba(31,211,138,0)');sg.addColorStop(0.09,'rgba(31,211,138,.35)');sg.addColorStop(0.1,'rgba(31,211,138,0)');c.fillStyle=sg;c.fillRect(cx-R,cy-R,2*R,2*R)}
+  c.strokeStyle='rgba(31,211,138,.9)';c.lineWidth=4;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(ang)*R,cy+Math.sin(ang)*R);c.stroke();
+  // target
+  const tx=cx+110,ty=cy-50,pl=0.5+0.5*Math.sin(t*6);c.strokeStyle=`rgba(255,77,94,${0.5+0.5*pl})`;c.lineWidth=4;for(let k=0;k<3;k++){c.beginPath();c.arc(tx,ty,20+k*22+pl*8,0,7);c.stroke()}
+  c.fillStyle=K6.red;c.beginPath();c.arc(tx,ty,10,0,7);c.fill();
+  // strike arcs from the left edge
+  [[cx-R+30,cy+160,0],[cx-R+60,cy-150,0.35]].forEach(([sx,sy,dl])=>{const a0=st+dl,p=clamp((t-a0)/1.1);if(p<=0)return;const mx=(sx+tx)/2,my=Math.min(sy,ty)-180;c.strokeStyle='rgba(255,197,66,.9)';c.lineWidth=5;c.setLineDash([16,10]);c.beginPath();
+    let hx=sx,hy=sy;for(let i=0;i<=40*p;i++){const u=i/40,x=(1-u)*(1-u)*sx+2*(1-u)*u*mx+u*u*tx,y=(1-u)*(1-u)*sy+2*(1-u)*u*my+u*u*ty;i?c.lineTo(x,y):c.moveTo(x,y);hx=x;hy=y}c.stroke();c.setLineDash([]);
+    if(p<1){glow(c,hx,hy,46,'255,200,80',0.9);c.fillStyle='#fff';c.beginPath();c.arc(hx,hy,7,0,7);c.fill()}
+    if(p>=1){const f=clamp((t-a0-1.1)/0.6);if(f<1){glow(c,tx,ty,180*(0.5+f),'255,140,40',0.9*(1-f));glow(c,tx,ty,80,'255,255,220',0.8*(1-f))}}});
+  c.restore();c.strokeStyle='rgba(31,211,138,.6)';c.lineWidth=6;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();
+  txt(c,'IRAN',tx+120,ty-70,40,K6.red,{w:800,alpha:eout((lt-0.3)/0.3)});txt(c,P.from,cx-R+20,cy+R+30,30,K6.gold,{w:800,alpha:eout((t-st)/0.3)});
+  if(t>=st+1.1)S.ev(st+1.1,'boom',1);if(t>=st+1.45)S.ev(st+1.45,'boom',0.8);if(t>=st)S.ev(st,'whoosh',0.7);
+  if(t>=wa){const k=1+1.3*(1-eout((t-wa)/0.22));c.save();c.translate(540,1040);c.rotate(-0.08);c.scale(k,k);c.globalAlpha=clamp((t-wa)/0.08);c.fillStyle='rgba(255,77,94,.2)';rr(c,-260,-78,520,156,20);c.fill();c.strokeStyle=K6.red;c.lineWidth=10;rr(c,-260,-78,520,156,20);c.stroke();txt(c,'WAR',0,6,110,K6.red,{w:800});c.restore();S.ev(wa,'stamp',1)}
+  c.restore();ksrc(c,S,P.src)};
+
+// OIL: a narrow strait, a tanker stops at a CLOSED gate; then an oil barrel with a price counter racing $72 -> $110+
+SCN.koil=(c,t,S)=>{const P=S.P,lt=S.lt,ca=S.A(P.closeAt),pa=S.A(P.priceAt),ia=S.A(P.indiaAt);kbg(c,t,'255,159,28');c.save();kcam(c,S,0.04,ca,t);
+  kpill(c,P.date,540,300,{bg:K6.saff,fg:'#08101F',sz:34,scale:back(lt/0.35)});kh(c,P.title,540,385,62,{a:eout(lt/0.3)});
+  // strait panel
+  const y0=470,h=330;c.save();rr(c,80,y0,920,h,30);c.clip();c.fillStyle='#0B2A45';c.fillRect(80,y0,920,h);
+  for(let i=0;i<14;i++){const wy=y0+20+i*24,off=(t*40+i*30)%120;c.strokeStyle='rgba(255,255,255,.06)';c.lineWidth=2;c.beginPath();for(let x=80-off;x<1000;x+=60){c.moveTo(x,wy);c.quadraticCurveTo(x+15,wy-6,x+30,wy)}c.stroke()}
+  c.fillStyle='#3B2F22';c.beginPath();c.moveTo(80,y0);c.lineTo(1000,y0);c.lineTo(1000,y0+90);c.quadraticCurveTo(640,y0+150,560,y0+125);c.quadraticCurveTo(420,y0+100,80,y0+70);c.closePath();c.fill();
+  c.beginPath();c.moveTo(80,y0+h);c.lineTo(1000,y0+h);c.lineTo(1000,y0+h-70);c.quadraticCurveTo(700,y0+h-90,600,y0+h-125);c.quadraticCurveTo(440,y0+h-150,80,y0+h-90);c.closePath();c.fill();
+  txt(c,'STRAIT OF HORMUZ',540,y0+40,30,'rgba(255,255,255,.7)',{w:800});
+  // tanker moving right until the gate
+  const gx=640,stop=t>=ca,tp=stop?Math.min(1,(ca-S.start)/2.5):clamp(lt/2.5),sx=lerp(170,gx-150,eio(tp));
+  c.save();c.translate(sx,y0+h/2+8);c.fillStyle='#C0392B';c.beginPath();c.moveTo(-110,-10);c.lineTo(110,-10);c.lineTo(90,30);c.lineTo(-95,30);c.closePath();c.fill();c.fillStyle='#ECF0F1';c.fillRect(50,-45,40,35);c.fillStyle='#7F8C8D';[-70,-30,10].forEach(x=>{c.beginPath();c.ellipse(x,-14,16,10,0,0,7);c.fill()});c.restore();
+  txt(c,'OIL TANKER',sx,y0+h/2+70,22,'rgba(255,255,255,.7)',{w:800});
+  if(stop){const k=back((t-ca)/0.35);c.save();c.translate(gx,y0+h/2);c.scale(k,k);c.strokeStyle=K6.red;c.lineWidth=12;c.beginPath();c.moveTo(0,-110);c.lineTo(0,110);c.stroke();
+    for(let i=-100;i<100;i+=40){c.fillStyle=(i/40)%2?K6.red:'#fff';c.fillRect(-12,i,24,20)}c.restore();kpill(c,'CLOSED',gx+150,y0+h/2,{bg:K6.red,fg:'#fff',sz:44,scale:k});shake(c,t,ca,8);S.ev(ca,'stamp',0.9)}
+  c.restore();c.strokeStyle='rgba(255,255,255,.15)';c.lineWidth=3;rr(c,80,y0,920,h,30);c.stroke();
+  // barrel + price
+  if(t>=pa){const q=eio(clamp((t-pa)/1.8)),v=lerp(72,110,q);const bx=290,by=1020,k=back((t-pa)/0.35);
+    c.save();c.translate(bx,by);c.scale(k,k);c.fillStyle='#1E1E1E';rr(c,-80,-110,160,220,26);c.fill();c.fillStyle=K6.saff;[-60,0,60].forEach(y=>c.fillRect(-80,y-6,160,12));txt(c,'OIL',0,-80,30,'#fff',{w:800});c.restore();
+    txt(c,'$'+Math.round(v)+(q>0.99?'+':''),640,990,140,q>0.4?K6.red:K6.gold,{w:800,stroke:14,sc:'rgba(0,0,0,.6)'});txt(c,'Brent crude · 2 hafte mein',640,1080,32,K6.mute,{w:700});
+    if(q<1)S.ev(pa,'riser',0.6)}
+  if(t>=ia){kpill(c,'India: zyaadatar tel import',540,1170,{bg:'rgba(12,24,48,.95)',fg:K6.gold,sz:36,scale:back((t-ia)/0.35)});S.ev(ia,'pop',0.7)}
+  c.restore();ksrc(c,S,P.src)};
+
+// MONEY OUT: rupee notes fly out of an INDIA box through an EXIT door; counter stacks to ₹1 lakh crore+
+SCN.kmoney=(c,t,S)=>{const P=S.P,lt=S.lt,st=S.A(P.at),ea=S.A(P.endAt);kbg(c,t,'255,77,94');c.save();kcam(c,S,0.04,ea,t);
+  kpill(c,P.date,540,300,{bg:K6.red,fg:'#fff',sz:34,scale:back(lt/0.35)});kh(c,P.title,540,385,62,{a:eout(lt/0.3)});
+  // India box (left) and EXIT (right)
+  c.fillStyle=K6.card;rr(c,90,520,330,330,36);c.fill();c.strokeStyle=K6.saff;c.lineWidth=5;rr(c,90,520,330,330,36);c.stroke();
+  [K6.saff,'#fff',K6.green].forEach((col,i)=>{c.fillStyle=col;c.fillRect(150,600+i*40,210,40)});c.strokeStyle='#1E3A8A';c.lineWidth=3;c.beginPath();c.arc(255,660,16,0,7);c.stroke();txt(c,'INDIA',255,800,44,K6.txt,{w:800});
+  c.fillStyle='rgba(255,77,94,.15)';rr(c,700,540,280,290,24);c.fill();c.strokeStyle=K6.red;c.lineWidth=5;rr(c,700,540,280,290,24);c.stroke();txt(c,'EXIT →',840,600,44,K6.red,{w:800});txt(c,'Foreign',840,700,34,K6.mute,{w:700});txt(c,'investors',840,745,34,K6.mute,{w:700});
+  // flying notes
+  if(t>=st){const R=rnd(9);for(let i=0;i<26;i++){const d=R()*2.6,sp=0.9+R()*0.5,p=((t-st-d)*sp)%1.6/1.6;if(t-st<d)continue;const x=lerp(380,760,p),y=lerp(640+R()*120,600+R()*160,p)-Math.sin(p*Math.PI)*(80+R()*90),rt=p*6+i;
+    c.save();c.translate(x,y);c.rotate(rt);c.globalAlpha=1-Math.max(0,(p-0.85)/0.15);c.fillStyle='#7BC67E';rr(c,-34,-18,68,36,5);c.fill();c.strokeStyle='#2E7D32';c.lineWidth=2;rr(c,-34,-18,68,36,5);c.stroke();txt(c,'₹',0,1,26,'#1B5E20',{w:800});c.restore()}
+    S.ev(st,'whoosh',0.6)}
+  if(t>=st){const q=eout(clamp((t-st)/2.4));txt(c,'−₹'+(1.0*q).toFixed(2)+' lakh crore'+(q>0.99?'+':''),540,990,92,K6.red,{w:800,stroke:12,sc:'rgba(0,0,0,.6)'});txt(c,'sirf March 2026 mein nikaale',540,1080,34,K6.mute,{w:700,alpha:q})}
+  if(t>=ea){kpill(c,'DARR = SELLING',540,1170,{bg:K6.red,fg:'#fff',sz:40,scale:back((t-ea)/0.35)});S.ev(ea,'hit',0.8)}
+  c.restore();ksrc(c,S,P.src)};
+
+// CLIFFHANGER with character: two thought bubbles, hidden ₹, then NEXT PART + follow
+SCN.kcliffc=(c,t,S)=>{const P=S.P,lt=S.lt,qa=S.A(P.qAt),na=S.A(P.nextAt),fa=Math.min(S.A(P.followAt),na+0.6);kbg(c,t,'255,197,66');c.save();kcam(c,S,0.04,na,t);
+  const out=eio(clamp((t-na)/0.5));
+  c.save();c.globalAlpha=1-out;kchar(c,t,[[S.start,'thinking']],{base:1250,sc:0.72});c.restore();
+  const ka=back(lt/0.35),kb=back((lt-0.25)/0.35);
+  const bub=(x,y,s,col,k)=>{c.save();c.translate(x,y);c.scale(k,k);c.fillStyle='rgba(255,255,255,.96)';rr(c,-190,-70,380,140,70);c.fill();c.beginPath();c.arc(x<540?120:-120,95,18,0,7);c.fill();c.beginPath();c.arc(x<540?150:-150,130,10,0,7);c.fill();txt(c,s,0,4,66,col,{w:800});c.restore()};
+  if(out<1){c.save();c.globalAlpha=1-out;bub(290,560,P.a,K6.red,ka);bub(790,560,P.b,'#0E9F6E',kb);c.restore()}
+  if(t>=qa&&out<1){c.save();c.globalAlpha=1-out;kh(c,P.q,540,370,84,{scale:back((t-qa)/0.35)});c.restore();S.ev(qa,'riser',0.5)}
+  if(t>=na){const k=back((t-na)/0.4);c.save();c.translate(540,640);c.scale(k,k);c.fillStyle=K6.red;rr(c,-300,-90,600,180,46);c.fill();txt(c,P.next,0,4,92,'#fff',{w:800});c.restore();S.ev(na,'boom',0.7);
+    txt(c,P.tease,540,800,44,K6.txt,{w:800,alpha:clamp((t-na-0.2)/0.3)})}
+  if(t>=fa){kpill(c,'+ FOLLOW',540,960,{bg:K6.gold,sz:66,scale:back((t-fa)/0.4)*(1+0.05*Math.sin(t*9))});txt(c,'@indianmarketuncovered',540,1060,34,K6.txt,{w:700,alpha:clamp((t-fa)/0.3)});S.ev(fa,'pop',0.8)}
   c.restore();ksrc(c,S,P.src)};
