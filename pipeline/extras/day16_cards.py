@@ -1,0 +1,32 @@
+from playwright.sync_api import sync_playwright
+F='file:///home/claude/imu-videos/pipeline/fonts/'
+CSS=f"""@font-face{{font-family:M;font-weight:600;src:url({F}mukta-latin-600-normal.woff2)}}
+@font-face{{font-family:M;font-weight:800;src:url({F}mukta-latin-800-normal.woff2)}}
+*{{margin:0;box-sizing:border-box}}body{{font-family:M;color:#fff;background:#0f1f38;padding:36px 40px 120px}}"""
+cal=CSS+""".mh{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:56px;margin-bottom:14px}
+.mh small{font-size:30px;color:#f5b335}.g{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px}
+.wd{text-align:center;font-weight:800;font-size:28px;color:#9fb3d1;height:48px}.c{height:84px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:38px;color:#c9d6ea}
+.c span{width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center}.past{opacity:.35}
+.today span{border:4px solid #f5b335;color:#f5b335;font-weight:800}.last span{background:#e23b3b;color:#fff;font-weight:800}
+.lg{margin-top:22px;display:flex;gap:40px;justify-content:center;font-weight:600;font-size:30px}.lg i{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:-4px;margin-right:10px}"""
+h='<div class="mh">December 2026<small>5 days left</small></div><div class="g">'+''.join(f'<div class="wd">{w}</div>' for w in 'Mon Tue Wed Thu Fri Sat Sun'.split())
+h+='<div class="c"></div>'  # 1 Dec = Tuesday
+for d in range(1,32):
+    cls='c'+(' past' if d<26 else '')+(' today' if d==26 else '')+(' last' if d==31 else '')
+    h+=f'<div class="{cls}"><span>{d}</span></div>'
+h+='</div><div class="lg"><span><i style="border:4px solid #f5b335"></i>Today (Saturday)</span><span><i style="background:#e23b3b"></i>Last date (Thursday)</span></div>'
+rows=[('31','DEC','Thursday','Last date: belated ITR','Revised return: no fee','#e23b3b'),
+      ('1','JAN','2027','Revised return still allowed','Fee: ₹1,000 / ₹5,000 (Section 234-I)','#f5b335'),
+      ('31','MAR','2027','Last date: revised return','Not filed at all? Only ITR-U: extra tax, no refund','#9fb3d1')]
+dc=CSS+""".t{font-weight:800;font-size:54px;text-align:center;margin-bottom:26px}.t b{color:#f5b335}
+.r{display:flex;gap:28px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.cal{width:140px;border-radius:14px;overflow:hidden;background:#fff;text-align:center;flex:none}.cal .m{color:#fff;font-weight:800;font-size:26px;letter-spacing:2px;height:36px;line-height:38px}
+.cal .d{color:#0b1626;font-weight:800;font-size:62px;line-height:72px}.cal .y{color:#0b1626;font-weight:600;font-size:22px;line-height:24px;padding-bottom:6px}
+.x b{display:block;font-weight:800;font-size:40px}.x span{font-weight:600;font-size:31px;color:#c9d6ea}"""
+d='<div class="t">ITR: <b>dates to remember</b></div>'+''.join(f'<div class="r"><div class="cal"><div class="m" style="background:{c}">{m}</div><div class="d">{n}</div><div class="y">{y}</div></div><div class="x"><b>{a}</b><span>{b}</span></div></div>' for n,m,y,a,b,c in rows)
+with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page(viewport={'width':960,'height':800})
+    for name,css,body in (('dec_cal',cal,h),('itr_dates',dc,d)):
+        open(f'{name}.html','w').write(f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>{body}</body></html>');pg.goto(f'file:///home/claude/work16/cards/{name}.html');pg.wait_for_timeout(500);pg.evaluate('document.fonts.ready');assert pg.evaluate("document.fonts.check('800 40px M')")
+        hh=pg.evaluate('document.body.scrollHeight');pg.set_viewport_size({'width':960,'height':hh});pg.screenshot(path=f'/home/claude/work16/img/{name}.png');print(name,hh)
+    b.close()
