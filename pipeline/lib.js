@@ -70,7 +70,7 @@ const ICON={
 };
 
 // ---------- Rahul rig ----------
-const SKIN='#b97a4e',SKIN_D='#9a6239',HAIR='#17120f',SHIRT='#2f6fed',SHIRT_D='#2459c4';
+let SKIN='#b97a4e',SKIN_D='#9a6239',HAIR='#17120f',SHIRT='#2f6fed',SHIRT_D='#2459c4';
 function ik(sx,sy,hx,hy,l1,l2,bend){const dx=hx-sx,dy=hy-sy;let d=Math.min(Math.hypot(dx,dy),l1+l2-1);const a=Math.atan2(dy,dx);const A=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1));const g=a+bend*A;return[sx+Math.cos(g)*l1,sy+Math.sin(g)*l1]}
 const MOODS={neutral:{h:{lx:440,ly:1225,rx:612,ry:1075},smile:.3,mo:0,brow:0,ew:0,lx:.5,ly:.8,hr:.02,phone:1},
  happy:{h:{lx:440,ly:1225,rx:612,ry:1075},smile:.9,mo:.3,brow:.5,ew:.3,lx:.4,ly:.6,hr:.05,phone:1},

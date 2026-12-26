@@ -311,7 +311,7 @@ window.renderCoverV6c=(P)=>{const c=ctx;c.setTransform(1,0,0,1,0,0);const NAVY='
   c.save();c.lineJoin='round';c.lineCap='round';c.strokeStyle='rgba(0,0,0,.55)';c.lineWidth=22;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
   const lg=c.createLinearGradient(70,0,720,0);lg.addColorStop(0,G);lg.addColorStop(1,R);c.strokeStyle=lg;c.lineWidth=12;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();
   c.fillStyle=R;c.translate(720,700);c.rotate(Math.atan2(140,60));c.beginPath();c.moveTo(34,0);c.lineTo(-18,-26);c.lineTo(-18,26);c.closePath();c.fill();c.restore();
-  c.save();c.fillStyle=R;rr(c,470,250,330,78,14);c.fill();txt(c,'NIFTY ▼ 14.5%',635,290,44,'#fff',{w:800});c.restore();
+  c.save();c.fillStyle=R;rr(c,470,250,330,78,14);c.fill();txt(c,P.chip||'NIFTY ▼ 14.5%',635,290,44,'#fff',{w:800,maxW:300});c.restore();
   // shocked character on the right
   c.save();c.translate(830,1235);c.scale(0.78,0.78);c.translate(-540,-1260);rahul(c,1.2,Object.assign({},MOODS.shocked,{sweat:1}));c.restore();
   // poster fade
@@ -327,3 +327,88 @@ window.renderCoverV6c=(P)=>{const c=ctx;c.setTransform(1,0,0,1,0,0);const NAVY='
   // bottom bar
   c.save();c.fillStyle=G;c.fillRect(70,1735,940,3);c.font=font(28,600);c.fillStyle='rgba(255,255,255,.75)';c.textBaseline='middle';c.textAlign='left';c.fillText(P.barL||'News only · Not investment advice',70,1780);c.textAlign='right';c.fillText(P.barR||'Real Nifty data',1010,1780);c.restore();
   return cv.toDataURL('image/jpeg',0.93)};
+
+// ===== Part 2 scenes (26 Dec 2026) =====
+// friend = same rig, hue-shifted shirt so the two people read as different
+function kfriend(c,t,seq,o){const a=SHIRT,b=SHIRT_D;SHIRT='#E8892B';SHIRT_D='#C46F1C';kchar(c,t,seq,o);SHIRT=a;SHIRT_D=b}
+// FORK: sold vs held; result mode animates the held value below the sold one
+SCN.kfork=(c,t,S)=>{const P=S.P,lt=S.lt,sa=S.A(P.soldAt),qa=P.qAt?S.A(P.qAt):1e9,ca=P.bTo?S.A(P.cmpAt):1e9;kbg(c,t,P.bTo?'255,77,94':'255,197,66');c.save();kcam(c,S,0.04,P.bTo?ca:sa,t);
+  kh(c,P.title,540,345,78,{a:eout(lt/0.3)});
+  const panel=(x,lab,col,k)=>{c.save();c.translate(x,0);c.globalAlpha=k;c.fillStyle='rgba(12,24,48,.8)';rr(c,-225,440,450,760,34);c.fill();c.strokeStyle=col;c.lineWidth=4;rr(c,-225,440,450,760,34);c.stroke();kpill(c,lab,0,490,{bg:col,fg:'#08101F',sz:38});c.restore()};
+  const ka=eout(lt/0.3),kb=eout((lt-0.2)/0.3);panel(295,P.aLab,K6.saff,ka);panel(785,P.bLab,K6.green,kb);
+  // sold side: locked value + SOLD stamp
+  txt(c,kfmt(P.aVal),295,600,74,K6.txt,{w:800,alpha:ka,stroke:8,sc:'rgba(0,0,0,.5)'});txt(c,P.aSub||'',295,660,28,K6.mute,{w:700,alpha:ka});
+  if(t>=sa){const k=1+1.2*(1-eout((t-sa)/0.22));c.save();c.translate(295,770);c.rotate(-0.12);c.scale(k,k);c.globalAlpha=clamp((t-sa)/0.08);c.strokeStyle=K6.saff;c.lineWidth=8;rr(c,-130,-46,260,92,14);c.stroke();txt(c,P.stamp||'SOLD',0,4,58,K6.saff,{w:800});c.restore();S.ev(sa,'stamp',0.8)}
+  // held side: value (moves in result mode)
+  const q=eio(clamp((t-ca)/0.8)),v=lerp(P.bVal,P.bTo||P.bVal,q),down=q>0.02;
+  txt(c,kfmt(v),785,600,74,down?K6.red:K6.txt,{w:800,alpha:kb,stroke:8,sc:'rgba(0,0,0,.5)'});txt(c,down&&q>0.5?(P.bSubTo||''):(P.bSub||''),785,660,28,K6.mute,{w:700,alpha:kb});
+  if(P.gap&&t>=ca+0.9){kpill(c,P.gap,785,750,{bg:K6.red,fg:'#fff',sz:44,scale:back((t-ca-0.9)/0.4)});S.ev(ca+0.9,'hit',0.9);shake(c,t,ca+0.9,8)}
+  kfriend(c,t,[[S.start,P.bTo?'smug':'neutral']],{x:295,base:1190,sc:0.5});
+  kchar(c,t,[[S.start,'thinking'],...(P.bTo?[[ca+0.7,'shocked']]:[])],{x:785,base:1190,sc:0.5});
+  if(t>=qa){const k=back((t-qa)/0.35);c.save();c.translate(540,880);c.scale(k,k);c.fillStyle=K6.gold;c.beginPath();c.arc(0,0,78,0,7);c.fill();txt(c,'?',0,6,110,'#08101F',{w:800});c.restore();S.ev(qa,'pop',0.8)}
+  c.restore();ksrc(c,S,P.src)};
+// PAPER LOSS: app screen, grey dashed loss; SELL pressed -> stamped ASLI LOSS
+SCN.kpaper=(c,t,S)=>{const P=S.P,lt=S.lt,pa=S.A(P.paperAt),sa=S.A(P.sellAt);kbg(c,t);c.save();kcam(c,S,0.05,sa,t);kh(c,P.title,540,345,74,{a:eout(lt/0.3)});
+  const k=back(lt/0.45);c.save();c.translate(540,800);c.scale(k,k);
+  c.fillStyle='#0E1116';rr(c,-270,-380,540,760,56);c.fill();c.strokeStyle='#2A3242';c.lineWidth=10;rr(c,-270,-380,540,760,56);c.stroke();
+  txt(c,'MERA PORTFOLIO',0,-300,30,K6.mute,{w:800});txt(c,kfmt(P.val),0,-200,96,K6.txt,{w:800});
+  const sold=t>=sa,lc=sold?K6.red:'rgba(200,210,230,.55)';
+  c.save();if(!sold){c.setLineDash([12,8])}c.strokeStyle=lc;c.lineWidth=4;rr(c,-210,-120,420,130,24);c.stroke();c.restore();
+  txt(c,P.loss,0,-58,70,lc,{w:800});
+  if(t>=pa&&!sold){txt(c,'PAPER LOSS · sirf screen par',0,50,30,K6.gold,{w:800,alpha:clamp((t-pa)/0.3)});S.ev(pa,'pop',0.6)}
+  // SELL button
+  const press=sold?1-0.12*Math.max(0,1-(t-sa)/0.25):1+0.04*Math.sin(t*8);c.save();c.translate(0,230);c.scale(press,press);c.fillStyle=K6.red;rr(c,-180,-55,360,110,55);c.fill();txt(c,'SELL',0,4,56,'#fff',{w:800});c.restore();
+  c.restore();
+  if(sold){const kk=1+1.3*(1-eout((t-sa-0.15)/0.22));c.save();c.translate(540,850);c.rotate(-0.1);c.scale(kk,kk);c.globalAlpha=clamp((t-sa-0.15)/0.08);c.fillStyle='rgba(255,77,94,.18)';rr(c,-290,-80,580,160,20);c.fill();c.strokeStyle=K6.red;c.lineWidth=10;rr(c,-290,-80,580,160,20);c.stroke();txt(c,P.stamp||'ASLI LOSS',0,6,96,K6.red,{w:800});c.restore();S.ev(sa+0.15,'stamp',1);shake(c,t,sa+0.15,10)}
+  c.restore();ksrc(c,S,P.src)};
+// PEACE: white flag waves; big green day counter. broken mode: flag greys, NO DEAL stamp
+SCN.kpeace=(c,t,S)=>{const P=S.P,lt=S.lt,ua=P.up?S.A(P.upAt):1e9,na=P.note?S.A(P.noteAt):1e9,ba=P.broken?S.A(P.brokenAt):1e9;kbg(c,t,P.broken?'255,77,94':'31,211,138');c.save();kcam(c,S,0.04,Math.min(ua,ba),t);
+  kpill(c,P.date,540,300,{bg:P.broken?K6.red:K6.green,fg:P.broken?'#fff':'#04121A',sz:34,scale:back(lt/0.35)});kh(c,P.title,540,385,64,{a:eout(lt/0.3)});
+  // flag
+  const br=t>=ba,fx=260,fy=470;c.fillStyle='#8B6B4A';rr(c,fx-8,fy,16,560,8);c.fill();
+  c.save();c.beginPath();const fw=440,fh=280;for(let i=0;i<=30;i++){const u=i/30,x=fx+8+u*fw,y=fy+20+Math.sin(t*5-u*6)*18*u;i?c.lineTo(x,y):c.moveTo(x,y)}
+  for(let i=30;i>=0;i--){const u=i/30,x=fx+8+u*fw,y=fy+20+fh+Math.sin(t*5-u*6)*18*u;c.lineTo(x,y)}c.closePath();c.fillStyle=br?'#5B6577':'#F6F8FC';c.shadowColor='rgba(255,255,255,.4)';c.shadowBlur=br?0:30;c.fill();c.restore();
+  txt(c,P.flag||'CEASEFIRE',fx+8+fw/2,fy+20+fh/2,52,br?'#2A3242':'#0E9F6E',{w:800,rot:-0.04});
+  if(br){const k=1+1.2*(1-eout((t-ba)/0.22));c.save();c.translate(560,700);c.rotate(-0.12);c.scale(k,k);c.globalAlpha=clamp((t-ba)/0.08);c.fillStyle='rgba(255,77,94,.2)';rr(c,-250,-75,500,150,18);c.fill();c.strokeStyle=K6.red;c.lineWidth=10;rr(c,-250,-75,500,150,18);c.stroke();txt(c,P.stamp||'NO DEAL',0,6,90,K6.red,{w:800});c.restore();S.ev(ba,'stamp',1);shake(c,t,ba,10)}
+  if(t>=ua){const q=eio(clamp((t-ua)/1.2)),v=Math.round(P.up*q);txt(c,'+'+v,540,960,190,K6.green,{w:800,stroke:16,sc:'rgba(0,0,0,.6)',scale:back((t-ua)/0.35)});txt(c,P.upSub||'',540,1070,36,K6.mute,{w:700});S.ev(ua,'riser',0.6);if(q>=1)S.ev(ua+1.2,'hit',0.8)}
+  if(t>=na){kpill(c,P.note,540,1160,{bg:'rgba(12,24,48,.95)',fg:K6.gold,sz:36,scale:back((t-na)/0.35)});S.ev(na,'pop',0.7)}
+  c.restore();ksrc(c,S,P.src)};
+// CRUDE: oil barrel + price counter from -> to; optional stamp
+SCN.kcrude=(c,t,S)=>{const P=S.P,lt=S.lt,pa=S.A(P.priceAt),sa=P.stamp?S.A(P.stampAt):1e9,dn=P.to<P.from;kbg(c,t,dn?'31,211,138':'255,159,28');c.save();kcam(c,S,0.04,sa<1e9?sa:pa,t);
+  kpill(c,P.date,540,300,{bg:dn?K6.green:K6.saff,fg:'#04121A',sz:34,scale:back(lt/0.35)});kh(c,P.title,540,385,64,{a:eout(lt/0.3)});
+  if(t>=sa){const k=1+1.2*(1-eout((t-sa)/0.22));c.save();c.translate(540,560);c.rotate(-0.08);c.scale(k,k);c.globalAlpha=clamp((t-sa)/0.08);c.fillStyle=dn?'rgba(31,211,138,.18)':'rgba(255,77,94,.18)';rr(c,-300,-75,600,150,18);c.fill();c.strokeStyle=dn?K6.green:K6.red;c.lineWidth=10;rr(c,-300,-75,600,150,18);c.stroke();txt(c,P.stamp,0,6,84,dn?K6.green:K6.red,{w:800});c.restore();S.ev(sa,'stamp',0.9)}
+  const k=back(lt/0.4),bx=290,by=900;c.save();c.translate(bx,by);c.scale(k,k);c.fillStyle='#1E1E1E';rr(c,-90,-130,180,260,28);c.fill();c.fillStyle=K6.saff;[-70,0,70].forEach(y=>c.fillRect(-90,y-7,180,14));txt(c,'OIL',0,-96,34,'#fff',{w:800});c.restore();
+  const q=eio(clamp((t-pa)/1.6)),v=lerp(P.from,P.to,q),col=q<0.02?K6.gold:(dn?K6.green:K6.red);
+  txt(c,'$'+Math.round(v)+(P.plus&&q>0.99?'+':''),660,880,150,col,{w:800,stroke:14,sc:'rgba(0,0,0,.6)'});txt(c,P.sub||'Brent crude',660,975,32,K6.mute,{w:700});
+  if(t>=pa+1.6)txt(c,dn?'▼':'▲',660,1080,80,col,{w:800,scale:back((t-pa-1.6)/0.3)});if(t>=pa)S.ev(pa,dn?'whoosh':'riser',0.6);
+  c.restore();ksrc(c,S,P.src)};
+// RATES: two rate-hike cards, then money flows from SHARE MARKET to SAFE, then an oil pill
+SCN.krates=(c,t,S)=>{const P=S.P,lt=S.lt,fa=S.A(P.fedAt),ra=S.A(P.rbiAt),wa=S.A(P.flowAt),oa=P.oil?S.A(P.oilAt):1e9;kbg(c,t,'255,159,28');c.save();kcam(c,S,0.035,wa,t);
+  kh(c,P.title,540,345,76,{a:eout(lt/0.3)});
+  const card=(y,at,who,date,big,sub)=>{if(t<at)return;const k=back((t-at)/0.4);c.save();c.translate(540,y);c.scale(k,k);c.fillStyle='rgba(12,24,48,.92)';rr(c,-450,-85,900,170,30);c.fill();c.strokeStyle=K6.red;c.lineWidth=4;rr(c,-450,-85,900,170,30);c.stroke();
+    txt(c,who,-410,-22,52,K6.txt,{w:800,align:'left'});txt(c,date,-410,36,30,K6.mute,{w:700,align:'left'});txt(c,'▲',150,0,90,K6.red,{w:800});txt(c,big,300,-10,54,K6.red,{w:800});txt(c,sub,300,40,26,K6.mute,{w:700});c.restore();S.ev(at,'hit',0.7)};
+  card(530,fa,'US FED','16 SEP 2026','RATE UP','3 saal mein pehli baar');card(730,ra,'RBI','7 OCT 2026','5.5%','repo rate up');
+  if(t>=wa){const k=eout((t-wa)/0.4);c.save();c.globalAlpha=k;const box=(x,lab,col)=>{c.fillStyle='rgba(12,24,48,.92)';rr(c,x-170,880,340,160,26);c.fill();c.strokeStyle=col;c.lineWidth=4;rr(c,x-170,880,340,160,26);c.stroke();txt(c,lab,x,960,40,col,{w:800})};
+    box(250,'SHARE MARKET',K6.red);box(830,'SAFE',K6.green);txt(c,'→',540,960,90,K6.gold,{w:800});
+    for(let i=0;i<7;i++){const p=((t-wa)*0.8+i/7)%1,x=lerp(380,700,p),y=900+Math.sin(p*Math.PI)*-70+i%2*20;c.save();c.translate(x,y);c.rotate(p*2);c.fillStyle='#3FA66B';rr(c,-34,-18,68,36,6);c.fill();txt(c,'₹',0,2,24,'#fff',{w:800});c.restore()}
+    txt(c,'Loan mehenga · paisa safe jagah',540,1090,32,K6.mute,{w:700});c.restore();S.ev(wa,'whoosh',0.6)}
+  if(t>=oa){kpill(c,P.oil,540,1170,{bg:K6.red,fg:'#fff',sz:38,scale:back((t-oa)/0.35)});S.ev(oa,'pop',0.8)}
+  c.restore();ksrc(c,S,P.src)};
+// TYPING + BREAKING: he types to the friend, SEND pulses, a BREAKING banner from America drops in
+SCN.ktype=(c,t,S)=>{const P=S.P,lt=S.lt,ta=S.A(P.typeAt),ea=S.A(P.typedAt),na=S.A(P.newsAt);kbg(c,t,'255,197,66');c.save();kcam(c,S,0.05,na,t);
+  txt(c,P.title||'',540,330,40,K6.mute,{w:700,alpha:eout(lt/0.3)});
+  const k=back(lt/0.45);c.save();c.translate(540,800);c.scale(k,k);if(t>=na)shake(c,t,na,12);
+  c.fillStyle='#0E1116';rr(c,-290,-420,580,840,58);c.fill();c.strokeStyle='#2A3242';c.lineWidth=10;rr(c,-290,-420,580,840,58);c.stroke();
+  c.fillStyle='#161C26';rr(c,-270,-400,540,104,38);c.fill();c.fillStyle=K6.saff;c.beginPath();c.arc(-200,-348,32,0,7);c.fill();txt(c,'D',-200,-346,38,'#08101F',{w:800});txt(c,P.from,-150,-348,32,K6.txt,{w:800,align:'left'});
+  // their old message
+  c.font=font(40,800);const ow=c.measureText(P.old).width+60;c.fillStyle='#26303F';rr(c,-250,-260,ow,90,30);c.fill();txt(c,P.old,-250+ow/2,-214,40,'#fff',{w:800});
+  // input box with typed text
+  const n=Math.floor(P.msg.length*clamp((t-ta)/Math.max(0.5,ea-ta))),s=P.msg.slice(0,n)+(Math.floor(t*3)%2&&t<na?'|':'');
+  c.fillStyle='#1E2633';rr(c,-260,250,390,100,50);c.fill();txt(c,s,-240,300,36,'#fff',{w:700,align:'left',maxW:360});
+  const pu=1+0.08*Math.sin(t*10);c.save();c.translate(200,300);c.scale(pu,pu);c.fillStyle=K6.green;c.beginPath();c.arc(0,0,52,0,7);c.fill();txt(c,'➤',4,2,46,'#04121A',{w:800});c.restore();
+  if(t>=ta&&t<ea&&Math.floor(t*8)%2)S.ev(Math.floor(t*8)/8,'tick',0.2);
+  c.restore();
+  if(t>=na){const p=eout((t-na)/0.35),y=lerp(120,560,p);c.save();c.translate(540,y);c.fillStyle=K6.red;rr(c,-470,-110,940,220,30);c.fill();
+    c.save();rr(c,-470,-110,940,60,30);c.clip();c.fillStyle='#1F3A8A';c.fillRect(-470,-110,940,60);for(let i=0;i<14;i++){txt(c,'★',-440+i*68,-80,30,'#fff',{w:800})}c.restore();
+    txt(c,'BREAKING · AMERICA',0,-6,58,'#fff',{w:800});txt(c,P.news,0,62,36,'#FFE3E6',{w:700});c.restore();S.ev(na,'boom',0.9)}
+  c.restore();ksrc(c,S,P.src)};
