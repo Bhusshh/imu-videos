@@ -1,6 +1,9 @@
 # Weekly update 21–24 Dec 2026 (25 Dec Christmas holiday): DRAFT, awaiting user approval (made by Sunday 8:11 AM task)
 - Planned slot: 11:00 AM IST, 27 Dec 2026. No publishAt set on the draft and NOT published (user approves + posts from main chat).
-- postId: (filled after draft creation)
+- postId: d1845522-83e2-4aef-9634-a78f46d76256 · revision: 2d47c0bf-843689a9 (re-read with draft_get before publishing)
+- publicationIds: YouTube f00f9d90-02f1-4264-b814-96af100c1777 (public, categoryId 27, thumbnail set) · Instagram Reel 93db87a3-9972-4df0-802c-16af5afa27af
+- uploadId ef0a2d28-4031-4972-9cf7-2663d06040a4 · thumbnail imageId e9d5809d-4da8-4aa2-bddd-a24f4b358feb
+- YouTube title: FII ne ₹13,805 Cr beche, Nifty −1.7% | Weekly Update 21–24 Dec | Money, Policy & World
 - Quality gate: real photos (9 Pexels) ✔ · real candles from daily OHLC (Nifty, Sensex, Tech Mahindra, IndiGo; Yahoo Finance, cross-checked with Marketcalls/HDFC Sky) ✔ · logos: IndiGo + Carlsberg Group (Simple Icons npm) ✔; Tech Mahindra has no Simple Icons file (only the Mahindra group mark) and Wikimedia API returned HTTP 429, so it is shown with its candle chart + name, no logo ✔/note · English day names ✔ · source line on every data scene, watermark, spoken CTA, vend ✔ · stills checked ✔
 - Carlsberg logo is the parent Carlsberg Group mark (Carlsberg India is part of Carlsberg Group).
 - Source conflicts resolved: sectors and stock moves use Marketcalls, which match Yahoo index/stock closes (Upstox/HDFC Sky said Pharma +0.8%; not used). Rupee 92.85 (Marketcalls = Yahoo; HDFC Sky said 93.00). Carlsberg subscription 64.75x (Angel One/Groww).
