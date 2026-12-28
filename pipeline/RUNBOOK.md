@@ -38,6 +38,9 @@ If a box cannot be met (e.g. image site blocked), STOP and tell the user exactly
 
 - SHOW, DON'T JUST SAY (user, 25 Dec 2026): whenever the topic has a list of dates, numbers or items (holidays, results calendar, IPO dates, rule list), show it ON SCREEN as a calendar/table card (date chips with month + day + weekday, name, tags) — at the latest in the outro before the end card, hold it ≥7 s. Template: pipeline/extras/day15_calendar.html. Never only speak a list of dates. Dates/holidays/events = a real month CALENDAR grid (Mon–Sun, holiday dates circled red, names listed under it), never a bar chart or graph (user, 25 Dec 2026: keep it simple for normal people). Template: pipeline/extras/day15_month_calendar.html.
 
+
+- EMPTY TOPIC LIST (28 Dec 2026): if topic_calendar.md and next_topics.md have nothing, pick ONLY a stock-market topic (index move with candles, a stock/IPO in the news with logo, FII/DII, sector move, SEBI market rule). Never banking/UPI/consumer-service topics, never a 3rd education reel in a week.
+
 ## 0. CHANNEL FOCUS (user rule, 12 Dec 2026) — read first
 TOPIC PRIORITY (user, 16 Dec 2026: "ensure our reel is for Indian stock market and the investors"):
  1st choice every weekday = a STOCK MARKET story from the last 1–2 trading days: Nifty/Sensex/Bank Nifty move and why, sector winners/losers,
