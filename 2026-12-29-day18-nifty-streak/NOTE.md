@@ -8,3 +8,4 @@ vidIQ draft: postId 6e1f322a-2fb3-45bb-a0b1-849e08efb311 (first revision 77db9b8
 YouTube scheduledFor was dropped to null after the text update (same vidIQ bug); re-set with draft_update -> shows 18:00 IST. Re-check with draft_get right before publishing. Not published (3:11 PM run never publishes).
 Video replaced after the Sensex fix: new uploadId c90c6e43-d052-498d-9a44-e397922f0747 (old ed694cac unused). Draft revision 4177ea88-4816dc67; YouTube scheduledFor re-set to 18:00 IST after it dropped again.
 Approved by the user in the 3:11 PM run's own session (~5:00 PM) and published from there. YouTube: completed, https://www.youtube.com/watch?v=1KixF2JH7ts (scheduledFor null in status). Instagram: scheduled 18:00 IST.
+Instagram live 6 PM: https://www.instagram.com/reel/DhiFbKUPgq-/
