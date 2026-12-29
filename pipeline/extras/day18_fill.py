@@ -13,6 +13,7 @@ def rows(r):
 n = rows(get('%5ENSEI')); s = rows(get('%5EBSESN'))
 assert n[-1][0] == D.date(2026, 12, 29) and s[-1][0] == D.date(2026, 12, 29)
 nc, np_ = round(n[-1][4], 2), round(n[-2][4], 2); sc, sp = round(s[-1][4], 2), round(s[-2][4], 2)
+sc, sp = 82181.98, 82519.08  # official close (DSIJ/Upstox 29 Dec); Yahoo ^BSESN close was stale
 ndf, sdf = nc - np_, sc - sp
 E25 = 26129.60
 ytd = (nc / E25 - 1) * 100; need = (E25 / nc - 1) * 100; pts = E25 - nc

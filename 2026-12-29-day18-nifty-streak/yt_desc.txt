@@ -1,15 +1,16 @@
-Nifty has closed every year higher for 10 years (2016–2025). In 2026 it is still down about 3.3% with only 2 trading days left. Today Sensex fell 587 points. 5 points in simple Hinglish.
+Nifty has closed every year higher for 10 years (2016–2025). In 2026 it is still down about 3.3% with only 2 trading days left. Today Sensex fell 337 points. 5 points in simple Hinglish.
 
 • The 10-year record: Nifty up every calendar year 2016–2025
 • 2026 so far: 26,129.60 (end-2025) → 25,274.85 (29 Dec), record close 26,328.55 on 2 January, low 22,231.80 on 8 October
-• Today: Sensex −587.31 to 81,931.77 — last monthly F&O expiry of 2026, Brent $91.4 (Strait of Hormuz attacks), US strike on a Havana port shipyard, rupee ₹93.63 per $
+• Today: Sensex −337.10 to 82,181.98 — last monthly F&O expiry of 2026, Brent $91.4 (Strait of Hormuz attacks), US strike on a Havana port shipyard, rupee ₹93.63 per $
 • Why 2026 was tough: crude above $110 and FPI selling of ₹1.1 lakh crore+ in March, rupee past 96 in May, Fed and RBI rate hikes; record FPI buying in November
 • To save the record: about +3.4% (855 points) in 2 days (30 and 31 December). Our calculation, not a prediction.
 
 💬 Will Nifty save its record? Comment YES or NO.
 
 Sources:
-- NSE/BSE index data via Yahoo Finance (^NSEI, ^BSESN), 29 Dec 2026
+- NSE index data via Yahoo Finance (^NSEI), 29 Dec 2026
+- DSIJ closing report, 29 Dec 2026: https://insights.dsij.in/dsijarticledetail/nifty-falls-116-points-sensex-drops-337-points-as-crude-oil-crosses-usd-91-rupee-weakness-weighs-on-sentiment-61266
 - Siasat, 27 Dec 2026: https://www.siasat.com/nifty-sensex-2026-10-yr-winning-streak-set-to-end-after-wild-ride-3607694/
 - Business Standard live blog, 29 Dec 2026: https://www.business-standard.com/markets/news/stock-market-live-december-29-nse-bse-sensex-today-nifty50-gift-nifty-us-cuba-deal-ipo-today-126122900058_1.html
 - Sunday Guardian, 29 Dec 2026: https://sundayguardianlive.com/business/sensex-today-stock-market-turns-volatile-on-december-29-as-sensex-falls-over-276-points-nifty-slips-below-25300-check-5-factors-dragging-markets-lower-342515/
