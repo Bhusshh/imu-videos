@@ -4,3 +4,5 @@ Facts: index closes from Yahoo Finance (^NSEI, ^BSESN) fetched ~3:45 PM IST: Nif
 Photos: Pexels 39368611, 41450034, 799091, 4386370, 7873553, 41449998 (+14907338 unused). No single company is the news -> no logo. Real candlestick chart: Nifty 50 daily OHLC 21-29 Dec.
 Voice: ElevenLabs eleven_v4, Kuber J, one take (1,397 credits). Duration 166.2 s incl. 0.5 s poster first frame, -14.0 LUFS, 1080x1920 30 fps.
 pipeline/v5.js: tbars now supports an optional second label line (m2).
+vidIQ draft: postId 6e1f322a-2fb3-45bb-a0b1-849e08efb311 (revision 77db9b84-ac39c3d8). YouTube publicationId f1d03d58-e80f-4f0b-8a0e-17f02072d30c (public, category 27, thumbnail 1854b91c-8e2f-4850-a2a1-1d0b77e18c31), Instagram publicationId 6ff4d0c3-99be-45dc-8e76-54f1062789fa. uploadId ed694cac-00dc-41bb-b7fc-6d928b51357e.
+YouTube scheduledFor was dropped to null after the text update (same vidIQ bug); re-set with draft_update -> shows 18:00 IST. Re-check with draft_get right before publishing. Not published (3:11 PM run never publishes).
