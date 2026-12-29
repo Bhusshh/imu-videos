@@ -42,7 +42,7 @@ SCN.tbars=(c,t,S)=>{const P=S.P,lt=S.lt;tbg(c,t);stepPill(c,S);c.save();push(c,S
   lg(600,T5.red,P.negLabel||'FII ne becha');
   D.forEach((d,i)=>{const p=eout((t-st-i*per)/0.5);if(p<=0)return;const cx=x0+bw*(i+0.5),w=bw*0.36;
     const hp=d.pos*sc*p,hn=d.neg*sc*p;c.fillStyle=T5.green;rr(c,cx-w-2,mid-hp,w,hp,6);c.fill();c.fillStyle=T5.red;rr(c,cx+2,mid,w,hn,6);c.fill();
-    txt(c,d.m,cx,P.monthY||1235,24,T5.mute,{w:800,alpha:p});if(p>0.9&&p<1)S.ev(st+i*per,'tick',0.35)});
+    txt(c,d.m,cx,P.monthY||1235,24,T5.mute,{w:800,alpha:p});if(d.m2)txt(c,d.m2,cx,(P.monthY||1235)+34,26,d.neg>0?T5.red:T5.green,{w:800,alpha:p});if(p>0.9&&p<1)S.ev(st+i*per,'tick',0.35)});
   if(P.totals){const at=S.A(P.totals.at);if(t>=at){const q=eout((t-at)/1.0);
     statCard(c,285,1385,470,P.totals.negLabel,'-₹'+cnt(P.totals.neg*q,2)+' L Cr',T5.red,back((t-at)/0.45));
     statCard(c,795,1385,470,P.totals.posLabel,'+₹'+cnt(P.totals.pos*q,2)+' L Cr',T5.green,back((t-at-0.15)/0.45));S.ev(at,'riser',0.5)}}
