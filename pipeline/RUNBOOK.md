@@ -13,7 +13,7 @@ cd /home/claude/imu-videos && bash pipeline/setup.sh
 
 
 ## 000a. STYLE v6 — FROM NEW YEAR 2027 (user, 30 Dec 2026, overrides older length/intro rules)
-- SHORT videos: aim 45–60 s (hard max ~75 s). Fewer points (3 max), tighter lines.
+- SHORT videos: always UNDER 2 minutes (user, 30 Dec 2026), ideally 60–100 s. 3–4 points max, tight lines.
 - HOOK the viewer must READ: first frame/0–2 s = big on-screen text hook (a shocking number or question) that makes people stay to the end; the spoken first line starts straight with the story. No "aasaan bhasha / aise hi aasaan updates" phrasing; no slow intro.
 - LOOK = news-COLLAGE style: layered real photos/cut-outs, headline cards, logos, stickers, arrows, numbers popping, quick zooms and transitions — every 1–2 s something moves. Graphics and animation must feel like a proper premium news reel, not a slideshow.
 - VOICE: energetic, curious news-reel tone (pick ElevenLabs voice settings/tags for energy; keep Kuber J unless the user changes it).

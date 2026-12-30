@@ -8,7 +8,7 @@ sp = importlib.util.spec_from_file_location("s", spec_p); m = importlib.util.mod
 def run(c, **kw): subprocess.run(c, check=True, **kw)
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(p)]))
 ENG = S.get("engine", "engine.html")
-for f in (ENG, "lib.js", "news.js", "mpw.js", "v2.js", "v5.js", "fonts", "charts"):
+for f in (ENG, "lib.js", "news.js", "mpw.js", "v2.js", "v5.js", "v6.js", "fonts", "charts"):
     p = WD / f
     if (ROOT / f).exists() and not p.exists(): p.symlink_to(ROOT / f)
 # ---- 1. narration: tempo only (keeps word timings linear) ----
