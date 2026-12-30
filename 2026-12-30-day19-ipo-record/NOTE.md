@@ -5,3 +5,4 @@ Voice: ElevenLabs eleven_v4, Kuber J. Take 1 (1,504 credits) said "three point e
 Logos: Jio from Simple Icons (pipeline/logos/jio.png); NSE = name card (Wikimedia returned HTTP 429, no logo file reachable). Photos: Pexels 41450034, 7947742, 5831339, 14907338, 7873553, 33813215, 41450026.
 No price-move scene (topic is IPO fundraising), so no candlestick chart.
 pipeline/v5.js: tbars negLabel 'none' hides the red legend.
+vidIQ draft: postId da69b1a2-eacb-44cc-b840-f32c9ae638d9 (revision 508c24da-884c0871). YouTube publicationId c36186ec-ddad-4fc0-8a33-b65194a01d2d (public, category 27, thumbnail c4ecf1db-4a44-446f-b671-c3247a7edad6, scheduledFor 18:00 IST), Instagram publicationId 29c1be96-d558-4053-9738-ad8992b8c65f (scheduledFor 18:00 IST). uploadId d68677da-beff-4863-b0bf-02fb360ec4ac. Not published; awaiting the user's ok.
