@@ -1,0 +1,7 @@
+DAY 19 draft (3:11 PM run, 30 Dec 2026). Topic: 2026 record IPO year (₹1.97 lakh crore, 138 IPOs) while Nifty is down ~4% in 2026 — who gained? (self-picked stock-market topic; topic_calendar.md and next_topics.md empty).
+Viral check: vidIQ balance 0 credits (<25, resets 31 Dec) -> outlier search skipped; WebSearch only. Story covered 28 Dec by Business Today, Business Standard, Univest, Multibagg, Startup Fortune. Our angle: not just the record — fresh issue vs OFS (whose pocket), 37 of 128 listings below issue price on day one, who invested, the 2027 queue.
+Facts: Business Today 28 Dec 2026 (main), Business Standard 28 Dec (OFS 51%), Univest 28 Dec (Hyundai old record ₹27,870 crore). Nifty close 25,078.65 (Yahoo ^NSEI final) = Business Standard close "Nifty at 25,079"; end-2025 26,129.60 -> about −4% (said as "lagbhag four percent").
+Voice: ElevenLabs eleven_v4, Kuber J. Take 1 (1,504 credits) said "three point eight percent" from a pre-close Yahoo price (25,148) -> wrong after the final close; take 2 (1,500 credits) says "lagbhag four percent". 174.8 s incl. 0.5 s poster first frame, -14.0 LUFS, 1080x1920 30 fps.
+Logos: Jio from Simple Icons (pipeline/logos/jio.png); NSE = name card (Wikimedia returned HTTP 429, no logo file reachable). Photos: Pexels 41450034, 7947742, 5831339, 14907338, 7873553, 33813215, 41450026.
+No price-move scene (topic is IPO fundraising), so no candlestick chart.
+pipeline/v5.js: tbars negLabel 'none' hides the red legend.
