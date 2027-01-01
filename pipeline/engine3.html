@@ -62,7 +62,7 @@ function frame(t){const i=sceneIdx(t),since=t-SC[i].start;ctx.setTransform(1,0,0
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
   const g=ctx.createRadialGradient(540,900,420,540,960,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   ctx.save();ctx.globalAlpha=0.045;ctx.globalCompositeOperation='overlay';ctx.drawImage(GR[Math.floor(t*30)%4],0,0,W,H);ctx.restore();
-  if(window.OVERLAY)OVERLAY(ctx,t);captions(ctx,t);ctx.fillStyle=C('teal');ctx.fillRect(0,0,W*t/TOTAL,8);
+  if(window.OVERLAY)OVERLAY(ctx,t);captions(ctx,t);if(t<TOTAL-3.2){ctx.save();ctx.globalAlpha=0.85;ctx.fillStyle=T6.red;rr(ctx,56,176,58,34,9);ctx.fill();txt(ctx,'IMU',85,194,20,'#fff',{w:800});txt(ctx,'@indianmarketuncovered',126,194,26,'#fff',{align:'left',w:700,stroke:6,sc:'rgba(0,0,0,.6)'});ctx.restore()}ctx.fillStyle=C('teal');ctx.fillRect(0,0,W*t/TOTAL,8);
   const fo=clamp((TOTAL-t)/0.4);if(fo<1){ctx.fillStyle=`rgba(0,0,0,${1-fo})`;ctx.fillRect(0,0,W,H)}}
 window.renderFrame=t=>{frame(t);return cv.toDataURL('image/jpeg',0.9)};
 window.getEvents=()=>{EVENTS=[];for(let i=0;i<SC.length;i++)drawScene(ca,i,SC[i].start+0.5);const seen=new Set();
