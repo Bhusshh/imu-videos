@@ -1,0 +1,7 @@
+DAY 21 draft (3:11 PM run, 2 Jan 2027, Saturday). Topic: December 2026 auto sales (company data of 1 January 2027): Maruti India −27.5% but record 2026; Mahindra No.2 over Tata in December; Tata EV +128%; Royal Enfield best month (+46%). Self-picked stock-market topic (queue empty). DAY number: 21 again because yesterday's DAY 21 (oil, 1 Jan) draft was never published and day.txt is still 20.
+Viral check: vidIQ outlier search (5 credits, 145 -> 140): Tata vs Mahindra business rivalry reel 455K views (438x median, @insightpier.in); Tata Motors stock reels 672K (@financebyankita, 6x). Our angle: fresh December scorecard, paradox hook (record year but −27.5% December), explains "wholesale" in plain words, no predictions.
+Facts: CEO.com.pl (2 Jan), Autofy (1 Jan), Auto India Daily (2 Jan), Angel One (2 Jan), NationPress (1 Jan) — secondary reports of company releases; core numbers agree across 2–4 sites. Dec 2025 Maruti total 2,17,854 (search snippet) consistent with −19.1% total.
+Voice: ElevenLabs eleven_v4, Kuber J, one take (~1,987 credits), transcript 350/350 words. Video 115.2 s incl. 0.5 s poster first frame, tempo 1.2, −14.2 LUFS, 1080x1920 30 fps.
+vidIQ: uploadId 60b57376-927a-47cd-8d06-9d7f2ee464c5, thumbnail imageId 1708cfc4-3ed7-4d05-952f-eb3178b33982. Draft postId 9a70e25c-cf75-4781-81e4-a248738577cf (revision fcdeef96). YouTube publicationId 3363f3a5-7b36-4b06-9662-724ac09b84f8 (public, cat 27, scheduledFor 18:00 IST on draft).
+INSTAGRAM REFUSED again: accountUnavailable (not connected in vidIQ). Caption in instagram.txt.
+Not published.
